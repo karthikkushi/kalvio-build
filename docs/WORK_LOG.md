@@ -13,10 +13,34 @@ and work until evening with a reminder every 10 minutes. Stop time: 19:00 on 31 
   (phone and desktop), commit, write it below.
 
 ## Open list (top first)
-1. Find out why the Lead Finder morning run ends in about 3 minutes and picks 0 hot leads.
-2. Look at the live website on phone and desktop; list the biggest reasons a shop owner would leave.
-3. Fix those, biggest first.
+1. Free "Is your website working?" check page: owner types their web address, sees if it opens and what is wrong,
+   then leaves a number. Dead and weak websites are our best leads (853 picked shops: 506 dead, 305 weak).
+2. One page per kind of business ("Website for dental clinics in Bengaluru") plus a sitemap, so Google can find us.
+   There is no sitemap today.
+3. US visitors (?region=us): the top of the page still shows rupees.
+4. Share picture (public/og/home.jpg) still has the old dark look; make it match.
+5. Speed and accessibility check (Lighthouse) of the new landing page on a phone.
+6. Lead Finder: a list of picked shops that nobody has called yet, best first, and a call opener for dead websites.
 
 ## Needs Karthik
+- **Call the leads.** The last call saved in Lead Finder is 8 Oct 2026. 853 picked shops have no call, and 9
+  interested/call-back shops have been due since 8 to 10 Oct.
+- **New GitHub token.** The database starts the 7:45 run with a token GitHub now rejects (401 Bad credentials), so the
+  email arrives about 3 PM instead of about 8:40 AM. Karthik makes the token and saves it himself.
+- **Yes to push** Lead Finder branch `fix-stuck-checker` (local commit 625a6e9).
+- **Yes to run** `supabase/emailed_idx.sql` in Lead Finder: stops the same email going out 3 times a day.
+- **Yes to push** this branch, `improve-sales-ui`.
+- Kannada and Hindi words of the new number form need a native check (src/i18n/strings.ts, closingForm).
 
 ## Done
+- **Lead Finder checker was stuck.** The same top 200 shops came back every run: their websites are dead, but a dead site
+  was only saved after a web search, and searches are blocked. Nothing saved, run stopped after 2 to 3 minutes.
+  On 20 real stuck shops: old code saved 1, new code saved 20 (19 dead). Tests added.
+- **Repeated emails.** worker_sent_today averages 2.4 s against a 3 s limit; when it times out the backup run thinks no
+  email went out. An index fixes it (SQL written, not run).
+- **Database check.** Website form to Lead Finder works (tested with a rolled-back enquiry); the public key cannot read
+  leads, team or call_log. 0 website enquiries so far.
+- **Round 1, landing page.** The sample maker is now the first thing on the page: the shop's name shows on a signboard as
+  the owner types, and the phone loads their real sample. Number form at the end of every sample page. Phone page
+  went from 13,434 px to about 8,750 px. "Most chosen" became "Best for most shops" (we have no clients to count yet).
+  Two new FAQ answers: Instagram only, and an old website that doesn't open.

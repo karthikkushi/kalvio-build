@@ -7,15 +7,6 @@ import { Logo } from './Logo'
 export function LandingFooter() {
   return (
     <footer className="bg-[#14121f] text-white">
-      <section aria-labelledby="cta-title" className="wrap py-16 text-center lg:py-24">
-        <h2 id="cta-title" className="mx-auto max-w-2xl font-display text-4xl leading-tight text-balance sm:text-5xl">
-          Want to see your shop’s website?
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">Send your shop’s name on WhatsApp. We’ll reply with your free sample.</p>
-        <a href={waLink(SITE.whatsapp, HELLO)} target="_blank" rel="noopener" className="btn btn-wa mt-8 min-h-14 px-8 text-lg">
-          <WhatsAppIcon size={22} /> WhatsApp {SITE.whatsappDisplay}
-        </a>
-      </section>
       <div className="border-t border-white/10">
         <div className="wrap grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           <div>

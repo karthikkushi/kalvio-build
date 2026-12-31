@@ -39,7 +39,9 @@ for (const { w, h, mobile } of widths) {
       }
       window.scrollTo({ top: 0, behavior: 'instant' })
     })
-    await page.waitForTimeout(800)
+    // Full-page capture can miss photos that load lazily.
+    await page.evaluate(() => document.querySelectorAll('img[loading=lazy]').forEach((i) => (i.loading = 'eager')))
+    await page.waitForTimeout(1500)
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     // Compressed formats keep the committed screenshots small (a full-page PNG is ~2 MB).
     // Full pages are JPEG because WebP can't exceed 16,383 px in height.

@@ -7,7 +7,7 @@ import { LandingFaq } from '../landing/LandingFaq'
 import { LandingFooter } from '../landing/LandingFooter'
 import { LandingHeader } from '../landing/LandingHeader'
 import { LandingHero } from '../landing/LandingHero'
-import { MakeSample } from '../landing/MakeSample'
+import { LetUsMake } from '../landing/LetUsMake'
 import { Pricing } from '../landing/Pricing'
 import { SampleGallery } from '../landing/SampleGallery'
 import { Testimonials } from '../landing/Testimonials'
@@ -52,13 +52,13 @@ export default function Landing() {
       <LandingHeader />
       <main id="main">
         <LandingHero />
-        <MakeSample />
-        <HowItWorks />
         <SampleGallery />
         <Included />
+        <HowItWorks />
         <Pricing />
         <Testimonials />
         <LandingFaq />
+        <LetUsMake />
       </main>
       <LandingFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />

@@ -27,6 +27,8 @@ export const UI = {
   },
   closingBodyUS: { en: 'Your photos, your services, your real Google reviews, live in a week. {price} a month, no setup fee.' },
   closingCta: { en: 'Reply YES on WhatsApp', kn: 'WhatsApp ನಲ್ಲಿ YES ಕಳುಹಿಸಿ', hi: 'WhatsApp पर YES भेजें' },
+  closingForm: { en: 'Or leave your number. We’ll call you.', kn: 'ಅಥವಾ ನಿಮ್ಮ ನಂಬರ್ ಕೊಡಿ. ನಾವು ಕರೆ ಮಾಡುತ್ತೇವೆ.', hi: 'या अपना नंबर दें। हम आपको कॉल करेंगे।' },
+  closingFormCta: { en: 'Call me about this website', kn: 'ನನಗೆ ಕರೆ ಮಾಡಿ', hi: 'मुझे कॉल करें' },
   closingBody: {
     en: 'Your photos, your prices, your real Google reviews. Website from {price}, one-time.',
     kn: 'ನಿಮ್ಮ ಫೋಟೋಗಳು, ನಿಮ್ಮ ದರಗಳು, ನಿಮ್ಮ ನಿಜವಾದ Google ವಿಮರ್ಶೆಗಳು. ವೆಬ್‌ಸೈಟ್ {price} ರಿಂದ.',

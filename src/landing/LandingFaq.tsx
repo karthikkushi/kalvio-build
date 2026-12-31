@@ -6,8 +6,7 @@ export function LandingFaq() {
     <section id="faq" aria-labelledby="faq-title" className="section bg-bg">
       <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
         <div>
-          <p className="eyebrow">FAQ</p>
-          <h2 id="faq-title" className="h2 mt-3 text-ink">
+          <h2 id="faq-title" className="h2 text-ink">
             Questions shop owners ask
           </h2>
         </div>

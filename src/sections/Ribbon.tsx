@@ -12,7 +12,8 @@ export function Ribbon() {
   const { name, personalised, lang, pageUrl, preset } = useDemo()
   const [hidden, setHidden] = useState(() => {
     try {
-      return sessionStorage.getItem(KEY) === '1'
+      // Shown inside the landing page's phone: no ribbon there.
+      return window.self !== window.top || sessionStorage.getItem(KEY) === '1'
     } catch {
       return false
     }

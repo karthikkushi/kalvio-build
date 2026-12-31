@@ -167,10 +167,33 @@
     border: 1.5px solid var(--t-line);
     font: inherit;
   }
+  select.field {
+    appearance: none;
+    padding-right: 2.5rem;
+    background: var(--t-bg)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%238A86A0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E")
+      no-repeat right 0.75rem center;
+  }
   .field:focus {
     border-color: var(--t-accent-ink);
     outline: none;
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--t-accent) 25%, transparent);
+  }
+}
+
+/* Landing page signboard: the shop's name, painted big, on a board that never changes height. */
+@layer components {
+  .shopboard {
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    height: 1.75em;
+    padding-inline: 0.35em;
+    border-radius: 0.22em;
+    background: var(--t-ink);
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
   }
 }
 
