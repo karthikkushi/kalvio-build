@@ -87,12 +87,12 @@ export const dentist: BusinessPreset = {
     {
       season: 'dasara',
       title: 'Dasara smile check',
-      text: 'Cleaning and polishing at ₹999 (usually ₹1,200), with a free consultation. Till 21 October.',
+      text: 'Cleaning and polishing at ₹999 (usually ₹1,200), with a free consultation. Till Dasara.',
     },
     {
       season: 'diwali',
       title: 'Diwali smile makeover',
-      text: 'Teeth whitening at ₹4,999 (usually ₹6,500). Book before 12 November.',
+      text: 'Teeth whitening at ₹4,999 (usually ₹6,500). Book before Diwali.',
     },
     {
       season: 'wedding',

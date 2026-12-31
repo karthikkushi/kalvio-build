@@ -69,9 +69,9 @@ export const restaurant_cafe: BusinessPreset = {
     { q: 'Do you deliver?', a: 'Through Swiggy and Zomato within 5 km, or call for takeaway.' },
   ],
   offers: [
-    { season: 'dasara', title: 'Dasara special thali', text: 'Festive veg thali with holige and payasa, ₹249. Till 21 October.' },
+    { season: 'dasara', title: 'Dasara special thali', text: 'Festive veg thali with holige and payasa, ₹249. Till Dasara.' },
     { season: 'diwali', title: 'Diwali family feast', text: 'Feast for 4 with ghee roast, fish fry, neer dosa and dessert, ₹1,499.' },
-    { season: 'sankranti', title: 'Sankranti special', text: 'Ellu bella and pongal combo on the house with every meal on 14–15 January.' },
+    { season: 'sankranti', title: 'Sankranti special', text: 'Ellu bella and pongal combo on the house with every meal this Sankranti.' },
   ],
   sections: [
     {
@@ -134,7 +134,7 @@ export const restaurant_cafe: BusinessPreset = {
       nav: 'Our story',
       title: 'Recipes from a Mangalore home kitchen',
       body: [
-        'Kudla Kitchen started with Shobha akka’s family recipes: ghee roast masala ground fresh every morning, coconut from Mangalore and fish bought daily.',
+        'It started with one family’s recipes: ghee roast masala ground fresh every morning, coconut from Mangalore and fish bought daily.',
         'Breakfast is pure vegetarian, cooked in a separate kitchen. Coastal specials are served from noon.',
       ],
       image: 'garden',

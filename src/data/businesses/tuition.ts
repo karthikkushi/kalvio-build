@@ -69,7 +69,7 @@ export const tuition: BusinessPreset = {
     { q: 'What if my child misses a class?', a: 'Recorded notes are shared, and the topic can be covered in the Sunday doubt-clearing session.' },
   ],
   offers: [
-    { season: 'dasara', title: 'Dasara holiday crash course', text: '5-day Maths revision for Classes 8–10, ₹1,500. Starts 12 October.' },
+    { season: 'dasara', title: 'Dasara holiday crash course', text: '5-day Maths revision for Classes 8–10, ₹1,500. Seats fill early.' },
     { season: 'diwali', title: 'Mid-term admissions', text: 'Join after Diwali and pay only for the remaining months, no admission fee.' },
     { season: 'summer', title: 'Summer bridge course', text: 'Get ahead for the next class in 6 weeks, from ₹3,500.' },
     { season: 'sankranti', title: 'Board exam sprint', text: 'Daily revision and mock tests for Class 10 and 12 till the boards.' },
@@ -115,7 +115,7 @@ export const tuition: BusinessPreset = {
           quals: 'M.Sc. (Mathematics), B.Ed.',
           years: 18,
           image: 'teacher',
-          bio: 'Kavitha taught in a CBSE school for nine years before starting Bright Minds. She keeps batches small because, as she says, “you can’t teach a child you don’t know.”',
+          bio: 'Kavitha taught in a CBSE school for nine years before starting her own classes. She keeps batches small because, as she says, “you can’t teach a child you don’t know.”',
           languages: ['English', 'Kannada', 'Hindi'],
         },
       ],

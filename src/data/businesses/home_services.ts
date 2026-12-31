@@ -65,7 +65,7 @@ export const home_services: BusinessPreset = {
     { q: 'Is your work guaranteed?', a: 'Every job comes with a 1-year labor warranty, plus the manufacturer’s warranty on parts.' },
   ],
   offers: [
-    { season: 'fall', title: 'Fall tune-up special', text: 'Water heater flush and safety check, $89 (reg. $149). Book before November 30.' },
+    { season: 'fall', title: 'Fall tune-up special', text: 'Water heater flush and safety check, $89 (reg. $149). Book before the first freeze.' },
     { season: 'winter', title: 'Freeze protection', text: 'Pipe insulation and outdoor faucet covers installed from $129. Don’t wait for the next freeze.' },
     { season: 'spring', title: 'Spring checkup', text: 'Whole-home plumbing inspection with camera, $99.' },
   ],

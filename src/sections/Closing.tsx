@@ -12,7 +12,7 @@ export function Closing() {
   const price = inr(FROM_PRICE)
   const yes = useYesLink()
   return (
-    <section aria-labelledby="closing-title" className="bg-[#14121f] text-white">
+    <section id="get-this" aria-labelledby="closing-title" className="bg-[#14121f] text-white">
       <div className="wrap py-16 text-center lg:py-24">
         <p data-p="closing-eyebrow" className="text-sm font-semibold tracking-[0.12em] text-[#c9c3ff] uppercase">
           {personalised ? `Made for ${name}` : 'Like this for your shop?'}

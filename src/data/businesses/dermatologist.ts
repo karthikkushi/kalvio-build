@@ -81,8 +81,8 @@ export const dermatologist: BusinessPreset = {
     { q: 'Is EMI available?', a: 'Yes, 0% EMI on treatment packages above ₹15,000.' },
   ],
   offers: [
-    { season: 'dasara', title: 'Dasara glow', text: 'Hydrafacial at ₹3,499 (usually ₹4,500). Till 21 October.' },
-    { season: 'diwali', title: 'Diwali-ready skin', text: 'Peel + Hydrafacial combo at ₹5,999. Book before 12 November.' },
+    { season: 'dasara', title: 'Dasara glow', text: 'Hydrafacial at ₹3,499 (usually ₹4,500). Till Dasara.' },
+    { season: 'diwali', title: 'Diwali-ready skin', text: 'Peel + Hydrafacial combo at ₹5,999. Book before Diwali.' },
     { season: 'wedding', title: 'Bridal skin plan', text: 'A 3-month pre-wedding skin programme from ₹24,000, planned by the dermatologist.' },
   ],
   sections: [

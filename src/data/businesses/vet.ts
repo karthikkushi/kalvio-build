@@ -75,7 +75,7 @@ export const vet: BusinessPreset = {
     { q: 'Do you board pets?', a: 'We don’t board, but we’re happy to recommend trusted boarding nearby.' },
   ],
   offers: [
-    { season: 'dasara', title: 'Dasara care pack', text: 'Vaccination + deworming + grooming bath at ₹1,499. Till 21 October.' },
+    { season: 'dasara', title: 'Dasara care pack', text: 'Vaccination + deworming + grooming bath at ₹1,499. Till Dasara.' },
     { season: 'diwali', title: 'Diwali calm kit', text: 'Firecracker-anxiety consult + calming chews at ₹699. Book before Diwali week.' },
     { season: 'summer', title: 'Summer tick check', text: 'Free tick and flea check with any grooming session.' },
   ],

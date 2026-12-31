@@ -69,7 +69,7 @@ export const events_photo: BusinessPreset = {
     { q: 'Do you cover small events?', a: 'Yes: engagements, naming ceremonies, birthdays and corporate events from ₹15,000.' },
   ],
   offers: [
-    { season: 'dasara', title: 'Book for wedding season', text: 'Book any wedding package before 21 October and get a pre-wedding shoot free.' },
+    { season: 'dasara', title: 'Book for wedding season', text: 'Book any wedding package before Dasara and get a pre-wedding shoot free.' },
     { season: 'diwali', title: 'Diwali family portraits', text: 'One-hour festive family shoot at home with 30 edited photos, ₹7,999.' },
     { season: 'wedding', title: 'Last-minute dates', text: 'A few dates still open this season. WhatsApp to check yours.' },
   ],
@@ -144,7 +144,7 @@ export const events_photo: BusinessPreset = {
       nav: 'Team',
       title: 'A small team that blends in',
       body: [
-        'Led by Nikhil Shetty, who has photographed over 600 weddings in 12 years. We work as a calm, quiet team so your family can be themselves.',
+        'Over 600 weddings photographed. We work as a calm, quiet team so your family can be themselves.',
         'We meet every couple before booking, at the studio or on a video call, to understand your rituals and the people who matter most.',
       ],
       image: 'film',

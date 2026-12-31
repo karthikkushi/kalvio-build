@@ -4,20 +4,12 @@ import { SITE, waLink } from '../config/site'
 import { UI, t } from '../i18n/strings'
 import { useDemo } from '../lib/demo'
 import { ribbonMessage } from '../lib/personalise'
-
-const KEY = 'kb-ribbon-hidden'
+import { RIBBON_KEY, kalvioHidden } from '../lib/ribbon'
 
 /** Slim Kalvio Build strip above the sample. Same brand colours in every theme. */
 export function Ribbon() {
   const { name, personalised, lang, pageUrl, preset } = useDemo()
-  const [hidden, setHidden] = useState(() => {
-    try {
-      // Shown inside the landing page's phone: no ribbon there.
-      return window.self !== window.top || sessionStorage.getItem(KEY) === '1'
-    } catch {
-      return false
-    }
-  })
+  const [hidden, setHidden] = useState(kalvioHidden)
   if (hidden) return null
 
   const message = ribbonMessage(personalised, name, preset.label, pageUrl)
@@ -45,7 +37,7 @@ export function Ribbon() {
           onClick={() => {
             setHidden(true)
             try {
-              sessionStorage.setItem(KEY, '1')
+              sessionStorage.setItem(RIBBON_KEY, '1')
             } catch {
               /* private mode */
             }

@@ -8,6 +8,7 @@ import { Closing } from '../sections/Closing'
 import { Footer } from '../sections/Footer'
 import { Header } from '../sections/Header'
 import { Hero } from '../sections/Hero'
+import { Nudge } from '../sections/Nudge'
 import { Ribbon } from '../sections/Ribbon'
 import { Sections } from '../sections'
 import { themeToCss } from '../themes'
@@ -42,6 +43,7 @@ export function DemoView({ ctx, onReady }: { ctx: DemoCtx; onReady?: () => void 
             <Closing />
           </main>
           <Footer />
+          <Nudge />
           <ActionBar />
         </DemoActionsProvider>
         <JsonLd ctx={ctx} />

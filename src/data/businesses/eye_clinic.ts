@@ -75,7 +75,7 @@ export const eye_clinic: BusinessPreset = {
     },
   ],
   offers: [
-    { season: 'dasara', title: 'Dasara offer', text: '20% off all frames, with a free eye test. Till 21 October.' },
+    { season: 'dasara', title: 'Dasara offer', text: '20% off all frames, with a free eye test. Till Dasara.' },
     { season: 'diwali', title: 'Diwali offer', text: 'Buy any pair of glasses and get sunglasses for ₹499.' },
     { season: 'summer', title: 'Back to school', text: 'Kids’ glasses from ₹999, frame and lenses included.' },
   ],

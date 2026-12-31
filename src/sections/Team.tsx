@@ -39,6 +39,7 @@ export function Team({ id, title, intro, people, tone }: Props) {
           </article>
         ))}
       </div>
+      <p className="mt-5 text-sm text-muted">Sample names and photos. Yours go here.</p>
     </Section>
   )
 }

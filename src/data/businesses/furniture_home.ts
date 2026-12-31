@@ -69,8 +69,8 @@ export const furniture_home: BusinessPreset = {
     { q: 'Is EMI available?', a: 'No-cost EMI for 6 months on orders above ₹30,000 through most credit cards and Bajaj Finserv.' },
   ],
   offers: [
-    { season: 'dasara', title: 'Dasara offer', text: 'Free coffee table with any sofa set above ₹75,000. Till 21 October.' },
-    { season: 'diwali', title: 'Diwali offer', text: 'Up to 20% off showroom pieces, with delivery before Diwali if you order by 25 October.' },
+    { season: 'dasara', title: 'Dasara offer', text: 'Free coffee table with any sofa set above ₹75,000. Till Dasara.' },
+    { season: 'diwali', title: 'Diwali offer', text: 'Up to 20% off showroom pieces. Order early for delivery before Diwali.' },
     { season: 'wedding', title: 'New home packages', text: 'Bedroom + living room combos for newlyweds, from ₹1.8 lakh.' },
   ],
   sections: [
@@ -116,7 +116,7 @@ export const furniture_home: BusinessPreset = {
       nav: 'Custom orders',
       title: 'Made in our own workshop',
       body: [
-        'Every sofa, bed and table is built by our 14 carpenters in our Kaikondrahalli workshop, from seasoned teak and sheesham.',
+        'Every sofa, bed and table is built by our own carpenters in our own workshop, from seasoned teak and sheesham.',
         'Send us your room size and a photo of what you like. We’ll draw it, quote it and show you the frame before it’s polished.',
       ],
       image: 'carpenter',

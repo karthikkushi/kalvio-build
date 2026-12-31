@@ -1,3 +1,4 @@
+import { Hours } from '../components/Hours'
 import { Phone } from 'lucide-react'
 import { useId, type FormEvent } from 'react'
 import { ActionLink } from '../components/DemoActions'
@@ -124,7 +125,7 @@ export function Booking({ id, title, intro, fields, submit, deskSlug, tone }: Pr
             {d.preset.timings.map((tm) => (
               <div key={tm.days} className="flex justify-between gap-4">
                 <dt className="font-semibold whitespace-nowrap text-ink">{tm.days}</dt>
-                <dd className="text-right text-muted">{tm.hours}</dd>
+                <dd className="text-right text-muted"><Hours text={tm.hours} /></dd>
               </div>
             ))}
           </dl>
