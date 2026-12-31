@@ -37,3 +37,6 @@ Thumbs.db
 
 # Local Claude Code config
 .claude/
+
+# Business notes: this repository is public, these stay on the Mac.
+private/
