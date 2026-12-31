@@ -15,14 +15,15 @@ and work until evening with a reminder every 10 minutes. Stop time: 19:00 on 31 
 ## Open list (top first)
 1. After Karthik allows a push: test /check on the Cloudflare preview with a site that has a broken certificate and one
    on a newer certificate (example.com). The local server can't open those over https, so this part is unproven.
-2. Lead Finder: a list of picked shops that nobody has called yet, best first, and a call opener for dead websites.
+2. Look at all 17 sample pages on a phone, top to bottom, the way an owner would. The sample is what closes the sale.
+3. Look at Shreya's WhatsApp kit (/share) after the changes: does everything still open, and is anything slow or unclear?
 
 ## Needs Karthik
 - **Call the leads.** The last call saved in Lead Finder is 8 Oct 2026. 853 picked shops have no call, and 9
-  interested/call-back shops have been due since 8 to 10 Oct.
+  follow-ups have been due since 8 to 10 Oct: 3 interested, 1 asked for a call back, 5 did not answer.
 - **New GitHub token.** The database starts the 7:45 run with a token GitHub now rejects (401 Bad credentials), so the
   email arrives about 3 PM instead of about 8:40 AM. Karthik makes the token and saves it himself.
-- **Yes to push** Lead Finder branch `fix-stuck-checker` (local commit 625a6e9).
+- **Yes to push** Lead Finder branch `today-waiting-first` (has the checker fix from `fix-stuck-checker` in it too).
 - **Yes to run** `supabase/emailed_idx.sql` in Lead Finder: stops the same email going out 3 times a day.
 - **Yes to push** this branch, `improve-sales-ui`.
 - After the site is live: add it to Google Search Console and submit /sitemap.xml (Karthik's Google login).
@@ -54,3 +55,6 @@ and work until evening with a reminder every 10 minutes. Stop time: 19:00 on 31 
   the sample cards, and the `motion` library (used for one fade) replaced by CSS.
 - **Typed words no longer lost on slow phones.** The page used to redraw itself when its code arrived and wipe what the
   owner had typed. React now takes over the page as it is (`hydrateRoot`), and reads fields filled in early.
+- **Round 5, Lead Finder app.** The list of uncalled shops was there but stopped at 20 of about 850. Now it shows the real
+  count and "Show more". Due follow-ups are the first thing on the Today screen, interested shops first. Ready messages for
+  dead websites already exist (made by the briefs) and are good, so nothing was added there. Tested with made-up shops.
