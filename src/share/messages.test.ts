@@ -17,7 +17,8 @@ describe('kitMessages', () => {
   it('says plain Hi to shops', () => {
     const m = kitMessages({ key: 'bakery_sweets', name: 'Sri Ganesh Bakery', link, sender: 'Shreya' })
     expect(m.sample.startsWith('Hi, this is Shreya')).toBe(true)
-    expect(m.details).toContain('for bakeries')
+    // The reception and billing app exists for clinics only.
+    expect(m.details).not.toMatch(/billing|dashboard|analytics/)
   })
 
   it.each(BUSINESS_KEYS)('%s: no prices, no link in the second message', (key) => {
