@@ -1,6 +1,7 @@
-// Link-preview images (1200×630 JPEG, ~100 KB) for WhatsApp, Facebook and X: public/og/<key>.jpg and home.jpg.
+// Link-preview images (1200×630 JPEG, ~100 KB) for WhatsApp, Facebook and X: public/og/<key>.jpg, home.jpg and check.jpg.
 // The shop's own name is in og:title (set per link by the edge function); the image names the kind of business.
 // Usage: node scripts/og.mjs   (after scripts/stock/fetch.mjs and scripts/previews.mjs)
+import { chromium } from 'playwright-core'
 import sharp from 'sharp'
 import { mkdirSync, readFileSync } from 'node:fs'
 
@@ -62,26 +63,32 @@ for (const { key, label } of catalog) {
   console.log(key.padEnd(16), Math.round(info.size / 1024) + ' KB')
 }
 
-// Home: three sample phones on the brand background.
-const phones = ['salon_beauty', 'restaurant_cafe']
-const phoneW = 210
-const tiles = await Promise.all(
-  phones.map(async (k, i) => ({
-    input: await sharp(`public/previews/${k}.webp`)
-      .resize(phoneW)
-      .extract({ left: 0, top: 0, width: phoneW, height: 400 })
-      .composite([{ input: Buffer.from(`<svg width="${phoneW}" height="400"><rect width="${phoneW}" height="400" rx="26" fill="none" stroke="#C9C3FF" stroke-opacity="0.35" stroke-width="3"/></svg>`) }])
-      .png()
-      .toBuffer(),
-    left: 730 + i * 230,
-    top: 70 + i * 70,
-  })),
-)
-const home = await sharp({ create: { width: W, height: H, channels: 3, background: '#14121f' } })
-  .composite([
-    { input: textSvg({ eyebrow: 'Websites for local shops', title: 'See your shop’s website before you pay', footer: '· Free sample in 1 minute', max: 15 }) },
-    ...tiles,
-  ])
-  .jpeg({ quality: 80, mozjpeg: true })
-  .toFile('public/og/home.jpg')
-console.log('home'.padEnd(16), Math.round(home.size / 1024) + ' KB')
+// Kalvio Build's own pages: the signboard look of the landing page, drawn by Chrome with the real brand font.
+const data = (file, type) => `data:${type};base64,${readFileSync(file).toString('base64')}`
+const outfit = data('node_modules/@fontsource/outfit/files/outfit-latin-700-normal.woff2', 'font/woff2')
+const phone = (key, left, top) => `<img src="${data(`public/previews/${key}.webp`, 'image/webp')}" style="left:${left}px;top:${top}px">`
+const brand = (board, line, phones) => `<!doctype html><style>
+  @font-face { font-family: Outfit; font-weight: 700; src: url(${outfit}) }
+  * { margin: 0; box-sizing: border-box }
+  body { width: ${W}px; height: ${H}px; overflow: hidden; background: #c9c3ff; color: #14121f; font: 700 80px/1.04 Outfit; letter-spacing: -0.03em }
+  main { position: absolute; left: 64px; top: 64px; width: 600px }
+  .board { display: flex; align-items: center; height: 146px; padding: 0 32px; border-radius: 20px; background: #14121f; color: #fff; font-size: 92px; white-space: nowrap }
+  p { margin-top: 24px }
+  footer { position: absolute; left: 64px; bottom: 56px; display: flex; align-items: center; gap: 16px; font-size: 38px }
+  img { position: absolute; width: 260px; border-radius: 32px; border: 7px solid #14121f; box-shadow: 0 24px 50px -16px rgb(20 18 31 / 0.55) }
+</style><main><div class="board">${board}</div><p>${line}</p></main>
+<footer><svg width="52" height="52" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#14121F"/><path d="M20 16h7v13.5L39.5 16H48L34.8 30.2 48.5 48h-8.7L29.9 34.7 27 37.8V48h-7z" fill="#C9C3FF"/></svg>Kalvio Build</footer>
+${phones}`
+
+const browser = await chromium.launch({ channel: 'chrome' })
+const page = await browser.newPage({ viewport: { width: W, height: H } })
+for (const [name, html] of [
+  ['home', brand('Your shop’s', 'website,<br>before you pay.', phone('restaurant_cafe', 908, 150) + phone('salon_beauty', 724, 56))],
+  ['check', brand('myshop.in', 'Is your website<br>still working?', phone('gym_fitness', 908, 150) + phone('jewellery', 724, 56))],
+]) {
+  await page.setContent(html)
+  await page.evaluate(() => document.fonts.ready)
+  const info = await sharp(await page.screenshot()).jpeg({ quality: 82, mozjpeg: true }).toFile(`public/og/${name}.jpg`)
+  console.log(name.padEnd(16), Math.round(info.size / 1024) + ' KB')
+}
+await browser.close()

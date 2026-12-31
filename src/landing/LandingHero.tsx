@@ -1,10 +1,11 @@
 import { ArrowRight } from 'lucide-react'
-import { useId, useState, type FormEvent } from 'react'
+import { useId, useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { FROM_PRICE, US_MONTHLY, inr } from '../config/pricing'
 import { SITE, waLink } from '../config/site'
 import type { Sector } from '../data/sectors'
 import type { BusinessKey } from '../data/types'
+import { useTypedEarly } from '../lib/typedEarly'
 import { BusinessSelect } from './BusinessSelect'
 import { HELLO } from './LandingHeader'
 import { PhonePreview } from './PhonePreview'
@@ -17,6 +18,12 @@ export function LandingHero({ sector, us }: { sector?: Sector; us?: boolean }) {
   const [biz, setBiz] = useState<BusinessKey | ''>(sector?.key ?? (us ? 'home_services' : ''))
   const [shop, setShop] = useState('')
   const [area, setArea] = useState('')
+  const form = useRef<HTMLFormElement>(null)
+  useTypedEarly(form, (value) => {
+    setShop((v) => v || value('shop'))
+    setArea((v) => v || value('area'))
+    setBiz((v) => v || (value('biz') as BusinessKey | ''))
+  })
   const name = shop.trim()
   const board = boardText(name, sector?.board)
 
@@ -57,13 +64,14 @@ export function LandingHero({ sector, us }: { sector?: Sector; us?: boolean }) {
             Type your {us ? 'company’s' : 'shop’s'} name and see it now, free. Like it? It goes live in {SITE.delivery}, {us ? `${US_MONTHLY} a month, no setup fee` : `from ${inr(FROM_PRICE)}`}.
           </p>
 
-          <form id="make" onSubmit={showSample} className="card mt-6 grid max-w-2xl gap-3.5 p-4 sm:grid-cols-2 sm:gap-4 sm:p-6">
+          <form id="make" ref={form} onSubmit={showSample} className="card mt-6 grid max-w-2xl gap-3.5 p-4 sm:grid-cols-2 sm:gap-4 sm:p-6">
             <div className="sm:col-span-2">
               <label htmlFor={`${uid}-name`} className="mb-1.5 block text-sm font-semibold">
                 {sector ? `${sector.board} name` : 'Your shop’s name'}
               </label>
               <input
                 id={`${uid}-name`}
+                name="shop"
                 className="field text-lg"
                 required
                 maxLength={80}
@@ -79,14 +87,14 @@ export function LandingHero({ sector, us }: { sector?: Sector; us?: boolean }) {
                 <label htmlFor={`${uid}-biz`} className="mb-1.5 block text-sm font-semibold">
                   What kind of business?
                 </label>
-                <BusinessSelect id={`${uid}-biz`} value={biz} onChange={setBiz} required />
+                <BusinessSelect id={`${uid}-biz`} name="biz" value={biz} onChange={setBiz} required />
               </div>
             )}
             <div className={sector ? 'sm:col-span-2' : ''}>
               <label htmlFor={`${uid}-area`} className="mb-1.5 block text-sm font-semibold">
                 Area <span className="font-normal text-muted">(optional)</span>
               </label>
-              <input id={`${uid}-area`} className="field" maxLength={60} placeholder={us ? 'e.g. Round Rock' : 'e.g. Jayanagar'} value={area} onChange={(e) => setArea(e.target.value)} />
+              <input id={`${uid}-area`} name="area" className="field" maxLength={60} placeholder={us ? 'e.g. Round Rock' : 'e.g. Jayanagar'} value={area} onChange={(e) => setArea(e.target.value)} />
             </div>
             <button type="submit" className="btn btn-primary min-h-13 text-lg sm:col-span-2">
               Show my website <ArrowRight size={20} aria-hidden="true" />

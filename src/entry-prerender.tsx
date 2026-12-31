@@ -2,16 +2,17 @@
  * Server entry used only at build time (see package.json "build" and scripts/postbuild.mjs).
  * Renders every business in every theme to static HTML, so the first screen paints before JavaScript.
  */
+import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
-import { MemoryRouter, Route, Routes } from 'react-router'
+import { MemoryRouter } from 'react-router'
+import App from './App'
 import { SECTORS, sectorMeta } from './data/sectors'
 import type { BusinessPreset } from './data/types'
 import { buildDemo } from './lib/demo'
 import { stockImage } from './lib/stock'
-import Check, { CHECK_DESCRIPTION, CHECK_TITLE } from './pages/Check'
+import { CHECK_DESCRIPTION, CHECK_TITLE } from './pages/Check'
 import { DemoView } from './pages/DemoView'
-import Landing from './pages/Landing'
-import SectorPage from './pages/Sector'
+import { CheckRoute, HomeRoute, SectorRoute } from './routes'
 import { THEME_KEYS, THEMES } from './themes'
 
 const modules = import.meta.glob<Record<string, BusinessPreset>>('./data/businesses/*.ts', { eager: true })
@@ -40,40 +41,26 @@ export function render(preset: BusinessPreset, themeKey: (typeof THEME_KEYS)[num
   }
 }
 
-/** The agency landing page, prerendered into dist/index.html. */
-export function renderLanding() {
+/** One of our own pages, through the same tree as src/main.tsx, so React can take it over in the browser. */
+async function renderPage(path: string) {
+  await Promise.all([HomeRoute.load(), CheckRoute.load(), SectorRoute.load()])
   return renderToString(
-    <MemoryRouter initialEntries={['/']}>
-      <Landing />
-    </MemoryRouter>,
+    <StrictMode>
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+      </MemoryRouter>
+    </StrictMode>,
   )
 }
+
+export const renderLanding = () => renderPage('/')
 
 /** The free website check, prerendered into dist/check.html. */
-export function renderCheck() {
-  const html = renderToString(
-    <MemoryRouter initialEntries={['/check']}>
-      <Check />
-    </MemoryRouter>,
-  )
-  return { html, title: CHECK_TITLE, description: CHECK_DESCRIPTION }
-}
+export const renderCheck = async () => ({ html: await renderPage('/check'), title: CHECK_TITLE, description: CHECK_DESCRIPTION })
 
 /** One page per kind of business, prerendered into dist/websites/<slug>.html. */
-export function renderSectors() {
-  return SECTORS.map((s) => ({
-    ...sectorMeta(s),
-    key: s.key,
-    slug: s.slug,
-    html: renderToString(
-      <MemoryRouter initialEntries={[`/websites/${s.slug}`]}>
-        <Routes>
-          <Route path="/websites/:slug" element={<SectorPage />} />
-        </Routes>
-      </MemoryRouter>,
-    ),
-  }))
-}
+export const renderSectors = () =>
+  Promise.all(SECTORS.map(async (s) => ({ ...sectorMeta(s), key: s.key, slug: s.slug, html: await renderPage(`/websites/${s.slug}`) })))
 
 /** What the edge function needs to personalise a page, keyed by business. */
 export function defaults() {

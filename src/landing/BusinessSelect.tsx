@@ -3,14 +3,15 @@ import type { BusinessKey } from '../data/types'
 
 interface Props {
   id: string
+  name?: string
   value: string
   onChange: (v: BusinessKey) => void
   required?: boolean
 }
 
-export function BusinessSelect({ id, value, onChange, required }: Props) {
+export function BusinessSelect({ id, name, value, onChange, required }: Props) {
   return (
-    <select id={id} className="field" value={value} required={required} onChange={(e) => onChange(e.target.value as BusinessKey)}>
+    <select id={id} name={name} className="field" value={value} required={required} onChange={(e) => onChange(e.target.value as BusinessKey)}>
       <option value="" disabled>
         Choose one
       </option>

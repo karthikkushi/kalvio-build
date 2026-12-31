@@ -63,7 +63,7 @@ export function LandingFooter({ base = '' }: { base?: string }) {
             ))}
           </ul>
         </nav>
-        <p className="wrap pb-8 text-sm text-white/60">
+        <p suppressHydrationWarning className="wrap pb-8 text-sm text-white/60">
           © {SITE.year} {SITE.name}, {SITE.city}
         </p>
       </div>

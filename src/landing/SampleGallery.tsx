@@ -39,13 +39,13 @@ export function SampleGallery() {
                 {/* 393 × 496 pt: the phone screen down to just below every sample's hero photo, so no text is cut in half. */}
                 <div className="relative aspect-[393/496] overflow-hidden rounded-2xl bg-surface-alt ring-1 ring-line">
                   <img
-                    src={`/previews/${c.key}.webp`}
-                    width={600}
-                    height={1157}
+                    src={`/previews/${c.key}-card.webp`}
+                    width={360}
+                    height={454}
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 size-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+                    className="absolute inset-0 size-full object-cover transition duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
                 <p className="mt-2.5 leading-snug font-semibold text-ink group-hover:underline group-hover:underline-offset-4">{c.label}</p>

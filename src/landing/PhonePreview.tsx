@@ -1,5 +1,4 @@
 import { ArrowUpRight } from 'lucide-react'
-import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { CATALOG } from '../data/catalog'
@@ -52,18 +51,19 @@ function LiveSite({ src, title }: { src: string; title: string }) {
  * and once they stop typing their shop's name the phone loads their own website.
  */
 export function PhonePreview({ biz, name, query }: { biz: BusinessKey | ''; name: string; query: string }) {
-  const [i, setI] = useState(0)
+  const [turn, setTurn] = useState(0)
+  const featured = (n: number) => FEATURED[n % FEATURED.length]
   const [live, setLive] = useState('')
-  const reduce = useReducedMotion()
-  const current = CATALOG.find((c) => c.key === (biz || FEATURED[i]))!
+  const current = CATALOG.find((c) => c.key === (biz || featured(turn)))!
   const shot = (previews as Record<string, PreviewMeta>)[current.key]
+  const under = biz ? featured(turn) : turn > 0 ? featured(turn - 1) : null
   const wanted = biz && name.length >= 3 ? `/demo/${biz}?${query}` : ''
 
   useEffect(() => {
-    if (biz || reduce) return
-    const t = window.setTimeout(() => setI((n) => (n + 1) % FEATURED.length), 3200)
+    if (biz || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = window.setTimeout(() => setTurn((n) => n + 1), 3200)
     return () => window.clearTimeout(t)
-  }, [i, biz, reduce])
+  }, [turn, biz])
 
   useEffect(() => {
     const t = window.setTimeout(() => setLive(wanted), 700)
@@ -75,23 +75,17 @@ export function PhonePreview({ biz, name, query }: { biz: BusinessKey | ''; name
     <div className="flex flex-col items-center gap-4">
       <div className="w-[min(70vw,290px)] lg:w-[310px]">
         <IPhone domain="kalvio-build.pages.dev" {...shot}>
-          <LazyMotion features={domAnimation} strict>
-            <AnimatePresence initial={false}>
-              <m.img
-                key={current.key}
-                src={`/previews/${current.key}.webp`}
-                width={shot.width}
-                height={shot.height}
-                alt={`Sample website for a ${current.label.toLowerCase()}: ${current.demoName}`}
-                className="absolute inset-0 size-full object-cover object-top"
-                initial={{ opacity: 0, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
-                decoding="async"
-              />
-            </AnimatePresence>
-          </LazyMotion>
+          {/* The last picture stays underneath while the new one fades in. */}
+          {under && <img src={`/previews/${under}.webp`} alt="" className="absolute inset-0 size-full object-cover object-top" />}
+          <img
+            key={current.key}
+            src={`/previews/${current.key}.webp`}
+            width={shot.width}
+            height={shot.height}
+            alt={`Sample website for a ${current.label.toLowerCase()}: ${current.demoName}`}
+            className="absolute inset-0 size-full object-cover object-top transition-opacity duration-300 starting:opacity-0"
+            decoding="async"
+          />
           {showLive && <LiveSite key={live} src={live} title={`Sample website for ${name}`} />}
         </IPhone>
       </div>
@@ -99,7 +93,7 @@ export function PhonePreview({ biz, name, query }: { biz: BusinessKey | ''; name
         {showLive ? 'Open your website full size' : `Open this ${current.chip.replace(' (US)', '').toLowerCase()} sample`} <ArrowUpRight size={18} aria-hidden="true" />
       </Link>
       {/* Warm the cache for the next image so the switch is instant. */}
-      {!biz && <link rel="prefetch" as="image" href={`/previews/${FEATURED[(i + 1) % FEATURED.length]}.webp`} />}
+      {!biz && <link rel="prefetch" as="image" href={`/previews/${featured(turn + 1)}.webp`} />}
     </div>
   )
 }

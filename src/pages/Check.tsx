@@ -5,6 +5,7 @@ import { RequestForm } from '../components/RequestForm'
 import { SITE } from '../config/site'
 import { LandingFooter } from '../landing/LandingFooter'
 import { LandingHeader } from '../landing/LandingHeader'
+import { useTypedEarly } from '../lib/typedEarly'
 import { siteHost, type SiteIssue, type SiteReport, type SiteStatus } from '../lib/sitecheck'
 import { themeToCss } from '../themes'
 import { kalvio } from '../themes/kalvio'
@@ -97,6 +98,9 @@ export default function Check() {
   const [state, setState] = useState<'idle' | 'checking' | 'bad' | 'error' | SiteReport>('idle')
   const report = typeof state === 'object' ? state : null
 
+  const form = useRef<HTMLFormElement>(null)
+  useTypedEarly(form, (value) => setSite((v) => v || value('site')))
+
   // On phones the answer is below the form: bring it into view.
   const answer = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -138,6 +142,7 @@ export default function Check() {
             <h1 className="font-display text-[2.35rem] leading-[1.05] text-balance sm:text-6xl">Is your shop’s website working?</h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed sm:text-xl">Many shops don’t know theirs stopped opening. Type the address and see what your customers see. Free.</p>
             <form
+              ref={form}
               onSubmit={(e: FormEvent) => {
                 e.preventDefault()
                 void run(site)
@@ -151,6 +156,7 @@ export default function Check() {
                 </label>
                 <input
                   id="site"
+                  name="site"
                   className="field text-lg"
                   inputMode="url"
                   autoCapitalize="none"

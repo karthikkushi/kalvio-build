@@ -13,11 +13,9 @@ and work until evening with a reminder every 10 minutes. Stop time: 19:00 on 31 
   (phone and desktop), commit, write it below.
 
 ## Open list (top first)
-1. Share picture (public/og/home.jpg) still has the old dark look; make it match.
-2. Speed and accessibility check (Lighthouse) of the new landing page on a phone.
-3. After Karthik allows a push: test /check on the Cloudflare preview with a site that has a broken certificate and one
+1. After Karthik allows a push: test /check on the Cloudflare preview with a site that has a broken certificate and one
    on a newer certificate (example.com). The local server can't open those over https, so this part is unproven.
-4. Lead Finder: a list of picked shops that nobody has called yet, best first, and a call opener for dead websites.
+2. Lead Finder: a list of picked shops that nobody has called yet, best first, and a call opener for dead websites.
 
 ## Needs Karthik
 - **Call the leads.** The last call saved in Lead Finder is 8 Oct 2026. 853 picked shops have no call, and 9
@@ -51,3 +49,8 @@ and work until evening with a reminder every 10 minutes. Stop time: 19:00 on 31 
   footer; sitemap.xml and robots.txt are made at build time. US page and `?region=us` now show $99 a month.
 - **Samples are hidden from Google.** /demo pages are made-up shops with made-up reviews and could be indexed as if real.
   They now always say noindex. WhatsApp previews are not affected.
+- **Round 4, share pictures and speed.** New WhatsApp pictures for the home page and /check in the new look
+  (`node scripts/og.mjs`). Landing page phone speed score 85 -> 93 (Lighthouse, local), accessibility 100: small pictures for
+  the sample cards, and the `motion` library (used for one fade) replaced by CSS.
+- **Typed words no longer lost on slow phones.** The page used to redraw itself when its code arrived and wipe what the
+  owner had typed. React now takes over the page as it is (`hydrateRoot`), and reads fields filled in early.

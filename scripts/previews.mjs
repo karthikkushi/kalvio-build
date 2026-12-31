@@ -45,6 +45,8 @@ for (const key of keys) {
   const top = await pixel(png, 6, 6)
   const bottom = await pixel(png, 6, height - 4)
   const info = await sharp(png).resize({ width: W }).webp({ quality: 72 }).toFile(`public/previews/${key}.webp`)
+  // Gallery card: the top of the page only (393 × 496 pt), about a quarter of the size.
+  await sharp(png).resize({ width: 360 }).extract({ left: 0, top: 0, width: 360, height: 454 }).webp({ quality: 68 }).toFile(`public/previews/${key}-card.webp`)
   meta[key] = {
     width: W,
     height: Math.round((W * height) / width),
