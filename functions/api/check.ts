@@ -37,7 +37,9 @@ async function check(host: string): Promise<SiteReport> {
 
 export const onRequestGet: PagesFunction = async ({ request }) => {
   const json = (body: unknown, status = 200, cache = 'no-store') => Response.json(body, { status, headers: { 'cache-control': cache, 'x-robots-tag': 'noindex' } })
-  if (request.headers.get('sec-fetch-site') !== 'same-origin') return json({ error: 'forbidden' }, 403)
+  // Phones older than 2023 don't send sec-fetch-site: there, the page the request came from has to be ours.
+  const from = request.headers.get('sec-fetch-site') ?? (request.headers.get('referer')?.startsWith(new URL(request.url).origin + '/') ? 'same-origin' : 'none')
+  if (from !== 'same-origin') return json({ error: 'forbidden' }, 403)
   const host = siteHost((new URL(request.url).searchParams.get('site') ?? '').slice(0, 300))
   if (!host) return json({ error: 'bad_address' }, 400)
   return json(await check(host), 200, 'private, max-age=600')
