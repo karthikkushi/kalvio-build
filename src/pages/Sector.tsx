@@ -3,11 +3,13 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { FROM_PRICE, US_MONTHLY, inr } from '../config/pricing'
 import { SITE } from '../config/site'
-import { isUs, sectorBySlug, sectorMeta } from '../data/sectors'
+import { isUs, sectorBySlug, sectorMeta, type Sector } from '../data/sectors'
 import { LandingFooter } from '../landing/LandingFooter'
 import { LandingHeader } from '../landing/LandingHeader'
 import { LandingHero } from '../landing/LandingHero'
 import { LetUsMake } from '../landing/LetUsMake'
+import { WhyWebsite } from '../landing/WhyWebsite'
+import { useShop } from '../landing/useShop'
 import { themeToCss } from '../themes'
 import { kalvio } from '../themes/kalvio'
 import NotFound from './NotFound'
@@ -15,10 +17,15 @@ import NotFound from './NotFound'
 /** /websites/<slug>: the landing page's sample maker, set up and written for one kind of business. */
 export default function SectorPage() {
   const sector = sectorBySlug(useParams().slug)
+  // A new page for each business: what was typed on the last one doesn't follow.
+  return sector ? <SectorView key={sector.key} sector={sector} /> : <NotFound />
+}
+
+function SectorView({ sector }: { sector: Sector }) {
+  const typed = useShop(sector.key)
   useEffect(() => {
-    if (sector) document.title = sectorMeta(sector).title
+    document.title = sectorMeta(sector).title
   }, [sector])
-  if (!sector) return <NotFound />
   const us = isUs(sector)
   return (
     <div data-theme="kalvio" className="min-h-svh bg-bg font-body text-ink">
@@ -27,7 +34,8 @@ export default function SectorPage() {
       </style>
       <LandingHeader base="/" />
       <main>
-        <LandingHero key={sector.key} us={us} sector={sector} />
+        <LandingHero typed={typed} us={us} sector={sector} />
+        <WhyWebsite name={typed.shop.trim()} area={typed.area.trim()} biz={sector.key} />
         <section aria-labelledby="asks-title" className="section bg-surface">
           <div className="wrap">
             <h2 id="asks-title" className="h2 max-w-3xl">

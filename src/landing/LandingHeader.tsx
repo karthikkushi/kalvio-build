@@ -6,6 +6,7 @@ import { Logo } from './Logo'
 
 const LINKS = [
   { href: '#top', label: 'Free sample' },
+  { href: '#why', label: 'Why a website' },
   { href: '#samples', label: 'Samples' },
   { href: '#how', label: 'How it works' },
   { href: '#pricing', label: 'Pricing' },

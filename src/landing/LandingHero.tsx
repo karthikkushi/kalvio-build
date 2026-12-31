@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { useId, useRef, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { FROM_PRICE, US_MONTHLY, inr } from '../config/pricing'
 import { SITE, waLink } from '../config/site'
@@ -10,14 +10,13 @@ import { BusinessSelect } from './BusinessSelect'
 import { HELLO } from './LandingHeader'
 import { PhonePreview } from './PhonePreview'
 import { boardFontSize, boardText } from './board'
+import type { Shop } from './useShop'
 
 /** The owner types their shop's name and sees it on the signboard, then on a real website in the phone. */
-export function LandingHero({ sector, us }: { sector?: Sector; us?: boolean }) {
+export function LandingHero({ typed, sector, us }: { typed: Shop; sector?: Sector; us?: boolean }) {
   const uid = useId()
   const navigate = useNavigate()
-  const [biz, setBiz] = useState<BusinessKey | ''>(sector?.key ?? (us ? 'home_services' : ''))
-  const [shop, setShop] = useState('')
-  const [area, setArea] = useState('')
+  const { shop, setShop, area, setArea, biz, setBiz } = typed
   const form = useRef<HTMLFormElement>(null)
   useTypedEarly(form, (value) => {
     setShop((v) => v || value('shop'))
