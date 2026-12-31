@@ -1,12 +1,13 @@
 import { Suspense } from 'react'
 import { Navigate, Route, Routes, useParams } from 'react-router'
-import { CheckRoute, DemoRoute, HomeRoute, NotFoundRoute, SectorRoute, ShareRoute } from './routes'
+import { CheckRoute, DemoRoute, HomeRoute, NotFoundRoute, SectorRoute, ShareRoute, StartRoute } from './routes'
 
 const Home = HomeRoute.Component
 const Demo = DemoRoute.Component
 const NotFound = NotFoundRoute.Component
 const Share = ShareRoute.Component
 const Check = CheckRoute.Component
+const Start = StartRoute.Component
 const Sector = SectorRoute.Component
 
 /** The 2025 site's style pages, mapped to the closest business + theme. Also done as 301s in vercel.json. */
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/demo/:key" element={<Demo />} />
         <Route path="/websites/:slug" element={<Sector />} />
+        <Route path="/start" element={<Start />} />
         <Route path="/check" element={<Check />} />
         <Route path="/share" element={<Share />} />
         <Route path="/styles" element={<Navigate to="/#samples" replace />} />

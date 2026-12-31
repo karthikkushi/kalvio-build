@@ -3,7 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import App from './App'
 import { isBusinessKey, loadPreset } from './data/businesses'
-import { CheckRoute, DemoRoute, HomeRoute, SectorRoute } from './routes'
+import { CheckRoute, DemoRoute, HomeRoute, SectorRoute, StartRoute } from './routes'
 import './styles/app.css'
 
 /**
@@ -15,7 +15,7 @@ async function boot() {
   const root = document.getElementById('root')!
   const path = location.pathname.replace(/(.)\/$/, '$1')
   const demo = /^\/demo\/([\w-]+)$/.exec(path)
-  const own = path === '/' ? HomeRoute : path === '/check' ? CheckRoute : path.startsWith('/websites/') ? SectorRoute : null
+  const own = path === '/' ? HomeRoute : path === '/check' ? CheckRoute : path === '/start' ? StartRoute : path.startsWith('/websites/') ? SectorRoute : null
   if (demo) {
     const key = demo[1]
     await Promise.all([DemoRoute.load(), isBusinessKey(key) ? loadPreset(key).catch(() => null) : null])

@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { useId, useRef, useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { FROM_PRICE, US_MONTHLY, inr } from '../config/pricing'
 import { SITE, waLink } from '../config/site'
 import type { Sector } from '../data/sectors'
@@ -101,6 +101,12 @@ export function LandingHero({ sector, us }: { sector?: Sector; us?: boolean }) {
             </button>
           </form>
           <p className="mt-4">
+            Not sure you need one?{' '}
+            <Link to="/start" className="inline-block py-2 font-semibold underline underline-offset-4">
+              See in one minute
+            </Link>
+          </p>
+          <p>
             Rather talk first?{' '}
             <a href={waLink(SITE.whatsapp, HELLO)} target="_blank" rel="noopener" className="inline-block py-2 font-semibold underline underline-offset-4">
               Message us on WhatsApp

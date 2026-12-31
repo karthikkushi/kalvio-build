@@ -41,6 +41,11 @@ export function LandingFooter({ base = '' }: { base?: string }) {
               </a>
             </li>
             <li>
+              <a href="/start" className="inline-flex min-h-11 items-center hover:text-white">
+                Do I need a website?
+              </a>
+            </li>
+            <li>
               <a href="/check" className="inline-flex min-h-11 items-center hover:text-white">
                 Check your website
               </a>

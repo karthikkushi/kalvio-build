@@ -121,6 +121,8 @@ const withMeta = (html, title, description) =>
 writeFileSync(join(dist, 'index.html'), brandPage('src/pages/Landing.tsx', '/', await ssr.renderLanding()))
 const checkPage = await ssr.renderCheck()
 writeFileSync(join(dist, 'check.html'), withMeta(brandPage('src/pages/Check.tsx', '/check', checkPage.html), checkPage.title, checkPage.description).replaceAll(`${ORIGIN}/og/home.jpg`, `${ORIGIN}/og/check.jpg`))
+const startPage = await ssr.renderStart()
+writeFileSync(join(dist, 'start.html'), withMeta(brandPage('src/pages/Start.tsx', '/start', startPage.html), startPage.title, startPage.description))
 mkdirSync(join(dist, 'websites'), { recursive: true })
 const sectors = await ssr.renderSectors()
 for (const s of sectors) {
@@ -128,7 +130,7 @@ for (const s of sectors) {
   writeFileSync(join(dist, 'websites', `${s.slug}.html`), page.replaceAll(`${ORIGIN}/og/home.jpg`, `${ORIGIN}/og/${s.key}.jpg`))
 }
 // Our own pages only: samples are made-up shops and stay out of search (functions/demo/[key].ts).
-const urls = ['/', '/check', ...sectors.map((s) => `/websites/${s.slug}`)]
+const urls = ['/', '/start', '/check', ...sectors.map((s) => `/websites/${s.slug}`)]
 writeFileSync(
   join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}\n</urlset>\n`,
