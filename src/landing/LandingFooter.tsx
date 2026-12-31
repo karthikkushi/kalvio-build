@@ -4,7 +4,7 @@ import { SITE, waLink } from '../config/site'
 import { HELLO } from './LandingHeader'
 import { Logo } from './Logo'
 
-export function LandingFooter() {
+export function LandingFooter({ base = '' }: { base?: string }) {
   return (
     <footer className="bg-[#14121f] text-white">
       <div className="border-t border-white/10">
@@ -30,13 +30,18 @@ export function LandingFooter() {
           </ul>
           <ul className="space-y-1 text-white/85">
             <li>
-              <a href="#samples" className="inline-flex min-h-11 items-center hover:text-white">
+              <a href={`${base}#samples`} className="inline-flex min-h-11 items-center hover:text-white">
                 Samples
               </a>
             </li>
             <li>
-              <a href="#pricing" className="inline-flex min-h-11 items-center hover:text-white">
+              <a href={`${base}#pricing`} className="inline-flex min-h-11 items-center hover:text-white">
                 Pricing
+              </a>
+            </li>
+            <li>
+              <a href="/check" className="inline-flex min-h-11 items-center hover:text-white">
+                Check your website
               </a>
             </li>
             <li>

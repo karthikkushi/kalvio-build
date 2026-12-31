@@ -1,3 +1,5 @@
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router'
 import { Icon } from '../components/Icon'
 import type { IconName } from '../data/types'
 
@@ -18,7 +20,10 @@ export function Included() {
           <h2 id="included-title" className="h2 text-ink">
             A customer finds your shop on Google. Then what?
           </h2>
-          <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">If there’s no website, or an old one that doesn’t open, they try the next shop. With yours:</p>
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">If there’s no website, or an old one that doesn’t open, they try the next shop.</p>
+          <Link to="/check" className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-accent-ink underline underline-offset-4">
+            Have a website? Check it free <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
         <ul className="grid content-start sm:grid-cols-2 sm:gap-x-10">
           {ITEMS.map((it) => (

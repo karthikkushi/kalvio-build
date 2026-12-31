@@ -7,6 +7,7 @@ import { MemoryRouter } from 'react-router'
 import type { BusinessPreset } from './data/types'
 import { buildDemo } from './lib/demo'
 import { stockImage } from './lib/stock'
+import Check, { CHECK_DESCRIPTION, CHECK_TITLE } from './pages/Check'
 import { DemoView } from './pages/DemoView'
 import Landing from './pages/Landing'
 import { THEME_KEYS, THEMES } from './themes'
@@ -44,6 +45,16 @@ export function renderLanding() {
       <Landing />
     </MemoryRouter>,
   )
+}
+
+/** The free website check, prerendered into dist/check.html. */
+export function renderCheck() {
+  const html = renderToString(
+    <MemoryRouter initialEntries={['/check']}>
+      <Check />
+    </MemoryRouter>,
+  )
+  return { html, title: CHECK_TITLE, description: CHECK_DESCRIPTION }
 }
 
 /** What the edge function needs to personalise a page, keyed by business. */

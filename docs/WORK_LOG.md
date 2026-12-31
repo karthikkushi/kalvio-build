@@ -13,13 +13,13 @@ and work until evening with a reminder every 10 minutes. Stop time: 19:00 on 31 
   (phone and desktop), commit, write it below.
 
 ## Open list (top first)
-1. Free "Is your website working?" check page: owner types their web address, sees if it opens and what is wrong,
-   then leaves a number. Dead and weak websites are our best leads (853 picked shops: 506 dead, 305 weak).
-2. One page per kind of business ("Website for dental clinics in Bengaluru") plus a sitemap, so Google can find us.
+1. One page per kind of business ("Website for dental clinics in Bengaluru") plus a sitemap, so Google can find us.
    There is no sitemap today.
-3. US visitors (?region=us): the top of the page still shows rupees.
-4. Share picture (public/og/home.jpg) still has the old dark look; make it match.
-5. Speed and accessibility check (Lighthouse) of the new landing page on a phone.
+2. US visitors (?region=us): the top of the page still shows rupees.
+3. Share picture (public/og/home.jpg) still has the old dark look; make it match.
+4. Speed and accessibility check (Lighthouse) of the new landing page on a phone.
+5. After Karthik allows a push: test /check on the Cloudflare preview with a site that has a broken certificate and one
+   on a newer certificate (example.com). The local server can't open those over https, so this part is unproven.
 6. Lead Finder: a list of picked shops that nobody has called yet, best first, and a call opener for dead websites.
 
 ## Needs Karthik
@@ -44,3 +44,7 @@ and work until evening with a reminder every 10 minutes. Stop time: 19:00 on 31 
   the owner types, and the phone loads their real sample. Number form at the end of every sample page. Phone page
   went from 13,434 px to about 8,750 px. "Most chosen" became "Best for most shops" (we have no clients to count yet).
   Two new FAQ answers: Instagram only, and an old website that doesn't open.
+- **Round 2, free website check (/check).** The owner types their web address; an edge function opens it and says in plain
+  words if it is dead, expired, only a social page, or what is wrong. Then a number form; the findings go in the lead's
+  notes. Shreya can send a ready link: `/check?site=myshop.in`. If a site blocks robots we say "couldn't check", never "down".
+  Linked from the landing page and footer. Tested in local Cloudflare with real dead, expired and healthy sites.

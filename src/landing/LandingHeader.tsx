@@ -14,7 +14,8 @@ const LINKS = [
 
 export const HELLO = 'Hi Kalvio Build, I’d like a free sample website for my shop.'
 
-export function LandingHeader() {
+/** `base`: "/" on other pages, so the links lead back to the landing page. */
+export function LandingHeader({ base = '' }: { base?: string }) {
   const [open, setOpen] = useState(false)
   const id = useId()
   useEffect(() => {
@@ -27,14 +28,14 @@ export function LandingHeader() {
   return (
     <header className="sticky top-0 z-40 bg-highlight text-ink">
       <div className="wrap flex h-16 items-center gap-4">
-        <a href="#top" className="flex min-h-11 items-center rounded-md" aria-label="Kalvio Build, back to top">
+        <a href={`${base}#top`} className="flex min-h-11 items-center rounded-md" aria-label="Kalvio Build, back to top">
           <Logo tone="dark" />
         </a>
         <nav aria-label="Main" className="ml-auto hidden lg:block">
           <ul className="flex">
             {LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="inline-flex min-h-11 items-center rounded-btn px-3 text-[15px] font-semibold hover:bg-ink/10">
+                <a href={base + l.href} className="inline-flex min-h-11 items-center rounded-btn px-3 text-[15px] font-semibold hover:bg-ink/10">
                   {l.label}
                 </a>
               </li>
@@ -65,7 +66,7 @@ export function LandingHeader() {
           <ul>
             {LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center border-b border-ink/15 text-lg font-semibold">
+                <a href={base + l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center border-b border-ink/15 text-lg font-semibold">
                   {l.label}
                 </a>
               </li>
