@@ -1,14 +1,12 @@
 import { ArrowUpRight } from 'lucide-react'
-import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { CATALOG } from '../data/catalog'
 import previews from '../data/previews.generated.json'
 import type { BusinessKey } from '../data/types'
 import { IPhone } from './IPhone'
 
-const FEATURED: BusinessKey[] = ['dentist', 'salon_beauty', 'gym_fitness', 'jewellery', 'restaurant_cafe', 'clinic', 'bakery_sweets', 'clothing']
-const items = FEATURED.map((k) => CATALOG.find((c) => c.key === k)!)
+const FEATURED: BusinessKey[] = ['salon_beauty', 'dentist', 'gym_fitness', 'jewellery', 'restaurant_cafe', 'clinic', 'bakery_sweets', 'clothing']
 
 interface PreviewMeta {
   width: number
@@ -19,81 +17,83 @@ interface PreviewMeta {
   bottomDark: boolean
 }
 
-/** A phone showing real sample sites, switching every few seconds (or by tapping a business type). */
-export function PhonePreview() {
-  const [i, setI] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const reduce = useReducedMotion()
-  const current = items[i]
+/** The real sample page in the phone's screen, 393 px wide like an iPhone, scaled to fit. Look only: no taps or scrolling. */
+function LiveSite({ src, title }: { src: string; title: string }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [size, setSize] = useState({ scale: 1, height: 0 })
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    const el = box.current!
+    const ro = new ResizeObserver(() => {
+      const scale = el.clientWidth / 393
+      setSize({ scale, height: el.clientHeight / scale })
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  return (
+    <div ref={box} inert className="absolute inset-0 transition-opacity duration-300" style={{ opacity: ready ? 1 : 0 }}>
+      {size.height > 0 && (
+        <iframe
+          src={src}
+          title={title}
+          onLoad={() => setReady(true)}
+          className="origin-top-left border-0 bg-white"
+          style={{ width: 393, height: size.height, transform: `scale(${size.scale})` }}
+        />
+      )}
+    </div>
+  )
+}
+
+/**
+ * Shows sample sites, a new one every few seconds. Once the owner picks a business it stays on that one,
+ * and once they stop typing their shop's name the phone loads their own website.
+ */
+export function PhonePreview({ biz, name, query }: { biz: BusinessKey | ''; name: string; query: string }) {
+  const [turn, setTurn] = useState(0)
+  const featured = (n: number) => FEATURED[n % FEATURED.length]
+  const [live, setLive] = useState('')
+  const current = CATALOG.find((c) => c.key === (biz || featured(turn)))!
   const shot = (previews as Record<string, PreviewMeta>)[current.key]
+  const under = biz ? featured(turn) : turn > 0 ? featured(turn - 1) : null
+  const wanted = biz && name.length >= 3 ? `/demo/${biz}?${query}` : ''
 
   useEffect(() => {
-    if (paused || reduce) return
-    const t = window.setTimeout(() => setI((n) => (n + 1) % items.length), 3200)
+    if (biz || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = window.setTimeout(() => setTurn((n) => n + 1), 3200)
     return () => window.clearTimeout(t)
-  }, [i, paused, reduce])
+  }, [turn, biz])
 
+  useEffect(() => {
+    const t = window.setTimeout(() => setLive(wanted), 700)
+    return () => window.clearTimeout(t)
+  }, [wanted])
+
+  const showLive = live !== '' && live === wanted
   return (
-    <div
-      className="flex flex-col items-center gap-5"
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
-    >
-      <div className="w-[min(70vw,290px)] lg:w-[320px]">
+    <div className="flex flex-col items-center gap-4">
+      <div className="w-[min(70vw,290px)] lg:w-[310px]">
         <IPhone domain="kalvio-build.pages.dev" {...shot}>
-          <LazyMotion features={domAnimation} strict>
-            <AnimatePresence initial={false}>
-              <m.img
-                key={current.key}
-                src={`/previews/${current.key}.webp`}
-                width={shot.width}
-                height={shot.height}
-                alt={`Sample website for a ${current.label.toLowerCase()}: ${current.demoName}`}
-                className="absolute inset-0 size-full object-cover object-top"
-                initial={{ opacity: 0, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
-                decoding="async"
-              />
-            </AnimatePresence>
-          </LazyMotion>
+          {/* The last picture stays underneath while the new one fades in. */}
+          {under && <img src={`/previews/${under}.webp`} alt="" className="absolute inset-0 size-full object-cover object-top" />}
+          <img
+            key={current.key}
+            src={`/previews/${current.key}.webp`}
+            width={shot.width}
+            height={shot.height}
+            alt={`Sample website for a ${current.label.toLowerCase()}: ${current.demoName}`}
+            className="absolute inset-0 size-full object-cover object-top transition-opacity duration-300 starting:opacity-0"
+            decoding="async"
+          />
+          {showLive && <LiveSite key={live} src={live} title={`Sample website for ${name}`} />}
         </IPhone>
       </div>
-
-      <div className="w-full max-w-md">
-        <p id="preview-label" className="mb-3 text-center text-sm text-white/70">
-          Real samples. Tap a business:
-        </p>
-        <ul className="flex flex-wrap justify-center gap-2" aria-labelledby="preview-label">
-          {items.map((c, n) => (
-            <li key={c.key}>
-              <button
-                type="button"
-                aria-pressed={n === i}
-                onClick={() => {
-                  setI(n)
-                  setPaused(true)
-                }}
-                className={`min-h-10 rounded-full px-3.5 text-sm font-semibold transition-colors ${
-                  n === i ? 'bg-[#c9c3ff] text-[#14121f]' : 'bg-white/10 text-white hover:bg-white/15'
-                }`}
-              >
-                {c.chip}
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-center">
-          <Link to={`/demo/${current.key}`} className="inline-flex min-h-11 items-center gap-1 font-semibold text-[#c9c3ff] underline underline-offset-4">
-            Open the {current.chip.toLowerCase()} sample <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
-        </p>
-      </div>
+      <Link to={showLive ? live : `/demo/${current.key}`} className="inline-flex min-h-11 items-center gap-1 font-semibold underline underline-offset-4">
+        {showLive ? 'Open your website full size' : `Open this ${current.chip.replace(' (US)', '').toLowerCase()} sample`} <ArrowUpRight size={18} aria-hidden="true" />
+      </Link>
       {/* Warm the cache for the next image so the switch is instant. */}
-      <link rel="prefetch" as="image" href={`/previews/${items[(i + 1) % items.length].key}.webp`} />
+      {!biz && <link rel="prefetch" as="image" href={`/previews/${featured(turn + 1)}.webp`} />}
     </div>
   )
 }

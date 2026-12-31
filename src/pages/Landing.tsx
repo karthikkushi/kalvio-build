@@ -1,16 +1,18 @@
 import { useEffect, useRef } from 'react'
+import { useSearchParams } from 'react-router'
 import { SITE } from '../config/site'
 import { HowItWorks } from '../landing/HowItWorks'
-import { Included } from '../landing/Included'
 import { LANDING_FAQ } from '../landing/faq'
 import { LandingFaq } from '../landing/LandingFaq'
 import { LandingFooter } from '../landing/LandingFooter'
 import { LandingHeader } from '../landing/LandingHeader'
 import { LandingHero } from '../landing/LandingHero'
-import { MakeSample } from '../landing/MakeSample'
+import { LetUsMake } from '../landing/LetUsMake'
 import { Pricing } from '../landing/Pricing'
 import { SampleGallery } from '../landing/SampleGallery'
 import { Testimonials } from '../landing/Testimonials'
+import { WhyWebsite } from '../landing/WhyWebsite'
+import { useShop } from '../landing/useShop'
 import { useReveal } from '../lib/reveal'
 import { themeToCss } from '../themes'
 import { kalvio } from '../themes/kalvio'
@@ -37,6 +39,8 @@ const JSON_LD = JSON.stringify({
 /** Kalvio Build's own page: one message, "See your shop's website before you pay." */
 export default function Landing() {
   const ref = useRef<HTMLDivElement>(null)
+  const us = useSearchParams()[0].get('region') === 'us'
+  const typed = useShop(us ? 'home_services' : '')
   useReveal(ref, kalvio.motion)
   useEffect(() => {
     document.title = 'Kalvio Build: see your shop’s website before you pay'
@@ -51,14 +55,14 @@ export default function Landing() {
       </a>
       <LandingHeader />
       <main id="main">
-        <LandingHero />
-        <MakeSample />
-        <HowItWorks />
+        <LandingHero typed={typed} us={us} />
+        <WhyWebsite name={typed.shop.trim()} area={typed.area.trim()} biz={typed.biz} />
         <SampleGallery />
-        <Included />
+        <HowItWorks />
         <Pricing />
         <Testimonials />
         <LandingFaq />
+        <LetUsMake us={us} />
       </main>
       <LandingFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />

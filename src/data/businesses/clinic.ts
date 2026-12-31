@@ -78,7 +78,7 @@ export const clinic: BusinessPreset = {
     { q: 'Do you see children?', a: 'Yes. Dr. Ananya is a paediatrician and sees children every weekday morning and evening.' },
   ],
   offers: [
-    { season: 'dasara', title: 'Dasara health check', text: 'Full body check-up at ₹1,999 (usually ₹2,499). Till 21 October.' },
+    { season: 'dasara', title: 'Dasara health check', text: 'Full body check-up at ₹1,999 (usually ₹2,499). Till Dasara.' },
     { season: 'diwali', title: 'Diwali family pack', text: 'Two full body check-ups for ₹3,999, with a doctor’s review of both reports.' },
     { season: 'sankranti', title: 'Senior check-up', text: 'Diabetes, BP and ECG check for seniors at ₹999 this Sankranti.' },
     { season: 'summer', title: 'Back-to-school vaccines', text: 'Book your child’s booster doses before school reopens.' },

@@ -35,7 +35,7 @@ export const jewellery: BusinessPreset = {
     { label: 'BIS hallmark (HUID)', icon: 'shield' },
     { label: 'Certified diamonds', icon: 'gem' },
     { label: 'Lifetime exchange', icon: 'check' },
-    { label: 'Since 1987', icon: 'award' },
+    { label: 'Family run', icon: 'award' },
   ],
   timings: [
     { days: 'Mon – Sat', hours: '10:30 AM – 8:30 PM' },
@@ -76,7 +76,7 @@ export const jewellery: BusinessPreset = {
     { q: 'Can you make a custom design?', a: 'Yes. Share a photo or sketch; most custom pieces are ready in 3–4 weeks.' },
   ],
   offers: [
-    { season: 'dasara', title: 'Dasara gold offer', text: 'Up to 25% off making charges on gold jewellery. Till 21 October.' },
+    { season: 'dasara', title: 'Dasara gold offer', text: 'Up to 25% off making charges on gold jewellery. Till Dasara.' },
     { season: 'diwali', title: 'Dhanteras & Diwali', text: 'Flat 50% off making charges on gold coins and daily wear. Pre-book on WhatsApp.' },
     { season: 'wedding', title: 'Wedding season', text: 'Free gold-plated silver pooja set with bridal purchases above ₹3 lakh.' },
     { season: 'ugadi', title: 'Ugadi offer', text: 'Zero making charges on gold coins this Ugadi.' },
@@ -137,7 +137,7 @@ export const jewellery: BusinessPreset = {
       nav: 'Our promise',
       title: 'Three generations, one promise: honest gold',
       body: [
-        'Started on Avenue Road in 1987 by Shri K. Venkataramana Setty, now run by his son and grandson. Many of our customers are buying for their grandchildren’s weddings.',
+        'A family business, now run by the founder’s son and grandson. Many of our customers are buying for their grandchildren’s weddings.',
         'Every piece is weighed in front of you, the HUID is printed on the bill, and making charges are never hidden inside the rate.',
       ],
       image: 'display',

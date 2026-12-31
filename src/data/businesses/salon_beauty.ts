@@ -87,7 +87,7 @@ export const salon_beauty: BusinessPreset = {
     {
       season: 'dasara',
       title: 'Dasara glow',
-      text: 'Signature facial + hair spa at ₹2,499 (usually ₹3,000). Till 21 October.',
+      text: 'Signature facial + hair spa at ₹2,499 (usually ₹3,000). Till Dasara.',
     },
     {
       season: 'diwali',
@@ -97,7 +97,7 @@ export const salon_beauty: BusinessPreset = {
     {
       season: 'wedding',
       title: 'Wedding season',
-      text: 'Book any bridal package before 30 November and get a pre-bridal facial free.',
+      text: 'Book any bridal package this month and get a pre-bridal facial free.',
     },
   ],
   sections: [
@@ -191,7 +191,7 @@ export const salon_beauty: BusinessPreset = {
         'Our five artists are trained in HD, airbrush and South Indian bridal styles, and the team is all women.',
       ],
       image: 'salon',
-      points: ['Private bridal room', 'Free parking on 8th Cross', 'Card, UPI and EMI'],
+      points: ['Private bridal room', 'Free parking', 'Card, UPI and EMI'],
     },
     { kind: 'reviews', id: 'reviews', nav: 'Reviews', title: 'Brides and regulars' },
     {

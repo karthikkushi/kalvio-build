@@ -11,7 +11,7 @@ runs for `/demo/*` pages).
 - Production URL: <https://kalvio-build.pages.dev>, first deployed 6 Oct 2026 from the `redesign-2026` branch.
 - Preview of the redesign: <https://redesign-2026.kalvio-build.pages.dev>.
 
-Preview deployments are automatically `noindex`; production pages are indexable except personalised samples.
+Preview deployments are automatically `noindex`; on production, Google may index `/`, `/check` and `/websites/*` (see `/sitemap.xml`). Samples (`/demo/*`) are always `noindex`: their shops and reviews are made up.
 
 ## Deploying from this Mac
 

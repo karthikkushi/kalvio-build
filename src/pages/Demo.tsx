@@ -34,8 +34,8 @@ export default function Demo() {
     applyMeta({
       title: `${ctx.name} | ${p.label} in ${ctx.area}, ${ctx.city}`,
       description: p.description.replace(/\{(\w+)\}/g, (_, k: 'name' | 'area' | 'city') => ctx.vars[k] ?? ''),
-      // Samples made for real shops contain demo prices and reviews: keep them out of search results.
-      robots: ctx.personalised ? 'noindex, nofollow' : undefined,
+      // Samples carry made-up prices and reviews: keep them out of search results.
+      robots: 'noindex, nofollow',
       canonical: `${window.location.origin}/demo/${p.key}`,
       icon: monogramFavicon(ctx.monogram, ctx.theme),
       themeColor: ctx.theme.colors.bg,

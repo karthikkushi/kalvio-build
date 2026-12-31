@@ -23,6 +23,14 @@ export const LANDING_FAQ = [
     a: 'Business and Premium websites include the basic Google setup: page titles, your location and a link to your Google Business Profile. Your ranking also depends on your reviews and nearby competitors, so we don’t promise a position.',
   },
   {
+    q: 'I have Instagram and a Google listing. Do I still need a website?',
+    a: 'They help people find you. A website is where they check your services, prices, timings and reviews in one place, and then call or WhatsApp you. We link your Instagram and Google listing to it.',
+  },
+  {
+    q: 'My old website is slow or doesn’t open. Can you fix it?',
+    a: 'We make you a new one. If your web address is still in your name, we keep it. If it has expired, we check whether you can get it back.',
+  },
+  {
     q: 'Can the website be in Kannada or Hindi?',
     a: 'Yes. The Premium plan includes English plus Kannada or Hindi.',
   },

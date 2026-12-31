@@ -1,18 +1,17 @@
 {
   "url": "/",
-  "fetchTime": "2026-10-06T10:15:15.435Z",
-  "performance": 95,
+  "fetchTime": "2026-12-31T07:46:49.675Z",
+  "performance": 93,
   "accessibility": 100,
   "bestPractices": 100,
   "seo": 100,
   "fcp": "1.2 s",
-  "lcp": "2.9 s",
-  "tbt": "80 ms",
-  "cls": "0.002",
+  "lcp": "3.1 s",
+  "tbt": "0 ms",
+  "cls": "0.001",
   "failing": [
     "largest-contentful-paint",
     "unused-javascript",
-    "forced-reflow-insight",
     "image-delivery-insight",
     "network-dependency-tree-insight"
   ]

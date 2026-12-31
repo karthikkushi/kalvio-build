@@ -1,0 +1,18 @@
+{
+  "url": "/websites/dental-clinics",
+  "fetchTime": "2026-12-31T07:47:15.629Z",
+  "performance": 96,
+  "accessibility": 100,
+  "bestPractices": 100,
+  "seo": 100,
+  "fcp": "1.3 s",
+  "lcp": "2.7 s",
+  "tbt": "0 ms",
+  "cls": "0.001",
+  "failing": [
+    "largest-contentful-paint",
+    "unused-javascript",
+    "image-delivery-insight",
+    "network-dependency-tree-insight"
+  ]
+}

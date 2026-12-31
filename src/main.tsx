@@ -1,30 +1,37 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import App from './App'
 import { isBusinessKey, loadPreset } from './data/businesses'
-import { DemoRoute, HomeRoute } from './routes'
+import { CheckRoute, DemoRoute, HomeRoute, SectorRoute, StartRoute } from './routes'
 import './styles/app.css'
 
 /**
- * /demo pages arrive prerendered (scripts/postbuild.mjs). Load the route and preset first, then render once,
- * so React swaps the static HTML for the live page in a single commit with no blank frame.
+ * Every page arrives prerendered (scripts/postbuild.mjs). Load its code first, then start React:
+ * - Our own pages: React takes over the page as it is, so words an owner has already typed stay.
+ * - /demo pages, and links that change the page (?region=us): React draws it again in one go, with no blank frame.
  */
 async function boot() {
-  const demo = /^\/demo\/([\w-]+)\/?$/.exec(location.pathname)
+  const root = document.getElementById('root')!
+  const path = location.pathname.replace(/(.)\/$/, '$1')
+  const demo = /^\/demo\/([\w-]+)$/.exec(path)
+  const own = path === '/' ? HomeRoute : path === '/check' ? CheckRoute : path === '/start' ? StartRoute : path.startsWith('/websites/') ? SectorRoute : null
   if (demo) {
     const key = demo[1]
     await Promise.all([DemoRoute.load(), isBusinessKey(key) ? loadPreset(key).catch(() => null) : null])
-  } else if (location.pathname === '/') {
-    await HomeRoute.load()
+  } else if (own) {
+    await own.load()
   }
-  createRoot(document.getElementById('root')!).render(
+  const app = (
     <StrictMode>
       <BrowserRouter>
         <App />
       </BrowserRouter>
-    </StrictMode>,
+    </StrictMode>
   )
+  // The 404 page is an empty shell, and nothing is prerendered in development.
+  if (own && root.firstChild && !/[?&]region=/.test(location.search)) hydrateRoot(root, app)
+  else createRoot(root).render(app)
 }
 
 boot()

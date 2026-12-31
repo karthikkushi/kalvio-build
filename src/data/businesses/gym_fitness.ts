@@ -75,7 +75,7 @@ export const gym_fitness: BusinessPreset = {
     { q: 'Is there parking?', a: 'Free parking for bikes and cars in the building basement.' },
   ],
   offers: [
-    { season: 'dasara', title: 'Dasara offer', text: 'Quarterly plan at ₹4,999 (usually ₹5,999) plus a free gym T-shirt. Till 21 October.' },
+    { season: 'dasara', title: 'Dasara offer', text: 'Quarterly plan at ₹4,999 (usually ₹5,999) plus a free gym T-shirt. Till Dasara.' },
     { season: 'diwali', title: 'Diwali buddy offer', text: 'Join with a friend on yearly plans and you both get one month free.' },
     { season: 'wedding', title: 'Wedding shred', text: '8-week fat-loss programme with diet plan and weekly check-ins, ₹7,999.' },
     { season: 'sankranti', title: 'New year, new start', text: 'No joining fee and a free diet consultation all of January.' },

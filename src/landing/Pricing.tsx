@@ -17,7 +17,7 @@ function Tick({ children }: { children: string }) {
 function UsPlan() {
   const us = PRICING.us
   return (
-    <article className="card mb-8 flex flex-col gap-6 p-6 ring-2 ring-accent sm:p-8 lg:flex-row lg:items-center lg:justify-between" data-reveal>
+    <article className="card mb-8 flex flex-col gap-6 p-6 ring-2 ring-accent sm:p-8 lg:flex-row lg:items-center lg:justify-between">
       <div>
         <p className="eyebrow">For clients in the USA</p>
         <p className="mt-2 flex items-baseline gap-2">
@@ -50,9 +50,8 @@ export function Pricing() {
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="section bg-bg">
       <div className="wrap">
-        <p className="eyebrow">Pricing</p>
-        <h2 id="pricing-title" className="h2 mt-3 max-w-2xl text-ink">
-          One price list for every business. See the sample first.
+        <h2 id="pricing-title" className="h2 max-w-2xl text-ink">
+          One price for every business, paid once
         </h2>
         <p className="mt-3 max-w-2xl text-lg text-muted">You pay only after you’ve seen your website and want it live.</p>
 
@@ -60,10 +59,10 @@ export function Pricing() {
           {us && <UsPlan />}
           <div className="grid gap-5 lg:grid-cols-3">
             {PRICING.plans.map((p) => (
-              <article key={p.key} data-reveal className={`card flex flex-col p-6 sm:p-8 ${p.highlight ? 'ring-2 ring-accent' : ''}`}>
+              <article key={p.key} className={`card flex flex-col p-6 sm:p-8 ${p.highlight ? 'ring-2 ring-accent' : ''}`}>
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="font-display text-2xl text-ink">{p.name}</h3>
-                  {p.highlight && <span className="rounded-chip bg-highlight px-3 py-1 text-xs font-semibold text-on-highlight">Most chosen</span>}
+                  {p.highlight && <span className="rounded-chip bg-highlight px-3 py-1 text-xs font-semibold text-on-highlight">Best for most shops</span>}
                 </div>
                 <p className="mt-1 text-muted">{p.pages}</p>
                 <p className="mt-5 font-display text-5xl text-ink tabular-nums">{inr(p.price)}</p>
@@ -96,7 +95,7 @@ export function Pricing() {
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-          <article className="card p-6 sm:p-8" data-reveal aria-labelledby="care-title">
+          <article className="card p-6 sm:p-8" aria-labelledby="care-title">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h3 id="care-title" className="flex items-center gap-2.5 font-display text-2xl text-ink">
                 <Wrench size={22} aria-hidden="true" className="text-accent-ink" /> Care plan
@@ -113,7 +112,7 @@ export function Pricing() {
               ))}
             </ul>
           </article>
-          <article className="rounded-card bg-surface-alt p-6 sm:p-8" data-reveal aria-labelledby="renewal-title">
+          <article className="rounded-card bg-surface-alt p-6 sm:p-8" aria-labelledby="renewal-title">
             <h3 id="renewal-title" className="font-display text-xl text-ink">
               Without the care plan
             </h3>

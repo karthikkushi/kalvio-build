@@ -1,3 +1,4 @@
+import { Hours } from '../components/Hours'
 import { Clock, MapPin, Navigation, Phone } from 'lucide-react'
 import { useState } from 'react'
 import { ActionLink } from '../components/DemoActions'
@@ -22,7 +23,7 @@ export function Timings({ id, title, tone }: Props) {
             {d.preset.timings.map((tm) => (
               <div key={tm.days} className="flex justify-between gap-4 py-3">
                 <dt className="font-semibold whitespace-nowrap text-ink">{tm.days}</dt>
-                <dd className="text-right text-muted">{tm.hours}</dd>
+                <dd className="text-right text-muted"><Hours text={tm.hours} /></dd>
               </div>
             ))}
           </dl>

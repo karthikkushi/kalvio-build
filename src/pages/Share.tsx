@@ -370,6 +370,9 @@ export default function Share() {
                 </a>
               )}
             </div>
+            <p className="rounded-card bg-highlight p-4 leading-relaxed text-ink">
+              <strong>Sent everything?</strong> Go back to Lead Finder, open {target.shop.name} and tap <strong>Sample sent</strong>. It reminds you to follow up in 2 days.
+            </p>
           </div>
         )}
 

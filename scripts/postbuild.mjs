@@ -98,23 +98,44 @@ writeFileSync(
   join(dist, 'share.html'),
   shell.replace(/<title>[^<]*<\/title>/, '<title>WhatsApp kit | Kalvio Build</title>').replace('<!--app-head-->', '<meta name="robots" content="noindex, nofollow">'),
 )
-const landingChunks = [...deps('src/pages/Landing.tsx')]
-  .filter((k) => !entryDeps.has(k))
-  .map((k) => `<link rel="modulepreload" crossorigin fetchpriority="low" href="/${manifest[k].file}">`)
-  .join('')
-const landingFont = fontFile("'Outfit'", 700)
-writeFileSync(
-  join(dist, 'index.html'),
-  lowPriority(
+// Kalvio Build's own pages: prerendered, with the headline font and JS preloaded.
+const brandFont = fontFile("'Outfit'", 700)
+function brandPage(route, path, html) {
+  const chunks = [...deps(route)]
+    .filter((k) => !entryDeps.has(k))
+    .map((k) => `<link rel="modulepreload" crossorigin fetchpriority="low" href="/${manifest[k].file}">`)
+    .join('')
+  const font = brandFont ? `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${brandFont}">` : ''
+  return lowPriority(
     shell
       .replace(/<link rel="stylesheet"[^>]*>/, `<style>${css}</style>`)
-      .replace(
-        '<!--app-head-->',
-        [landingFont ? `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${landingFont}">` : '', landingChunks, `<link rel="canonical" href="${ORIGIN}/">`].join(''),
-      )
-      .replace('<div id="root"></div>', `<div id="root">${ssr.renderLanding()}</div>`),
-  ),
+      .replace('<!--app-head-->', `${font}${chunks}<link rel="canonical" href="${ORIGIN}${path}">`)
+      .replace('<div id="root"></div>', `<div id="root">${html}</div>`),
+  )
+}
+const withMeta = (html, title, description) =>
+  html
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g, `$1${esc(description)}`)
+    .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(title)}`)
+writeFileSync(join(dist, 'index.html'), brandPage('src/pages/Landing.tsx', '/', await ssr.renderLanding()))
+const checkPage = await ssr.renderCheck()
+writeFileSync(join(dist, 'check.html'), withMeta(brandPage('src/pages/Check.tsx', '/check', checkPage.html), checkPage.title, checkPage.description).replaceAll(`${ORIGIN}/og/home.jpg`, `${ORIGIN}/og/check.jpg`))
+const startPage = await ssr.renderStart()
+writeFileSync(join(dist, 'start.html'), withMeta(brandPage('src/pages/Start.tsx', '/start', startPage.html), startPage.title, startPage.description))
+mkdirSync(join(dist, 'websites'), { recursive: true })
+const sectors = await ssr.renderSectors()
+for (const s of sectors) {
+  const page = withMeta(brandPage('src/pages/Sector.tsx', `/websites/${s.slug}`, s.html), s.title, s.description)
+  writeFileSync(join(dist, 'websites', `${s.slug}.html`), page.replaceAll(`${ORIGIN}/og/home.jpg`, `${ORIGIN}/og/${s.key}.jpg`))
+}
+// Our own pages only: samples are made-up shops and stay out of search (functions/demo/[key].ts).
+const urls = ['/', '/start', '/check', ...sectors.map((s) => `/websites/${s.slug}`)]
+writeFileSync(
+  join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}\n</urlset>\n`,
 )
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`)
 rmSync(join(dist, '.vite'), { recursive: true, force: true })
 // Only cleanup: macOS Finder can drop a .DS_Store into the folder while it is being removed, so never fail on it.
 try {
@@ -122,4 +143,4 @@ try {
 } catch (e) {
   console.warn(`postbuild: could not remove dist-ssr (${e.code}); it is ignored by git and safe to delete`)
 }
-console.log(`postbuild: prerendered the landing page and ${count} sample pages for ${ssr.presets.length} businesses`)
+console.log(`postbuild: prerendered the landing page, ${sectors.length} business pages and ${count} sample pages for ${ssr.presets.length} businesses`)

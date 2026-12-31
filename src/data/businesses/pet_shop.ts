@@ -69,7 +69,7 @@ export const pet_shop: BusinessPreset = {
     { q: 'Can you get my usual food in?', a: 'Tell us the brand and size; most items arrive within 2 days.' },
   ],
   offers: [
-    { season: 'dasara', title: 'Dasara pet pamper', text: 'Full groom + festive bandana at ₹1,199 (usually ₹1,499). Till 21 October.' },
+    { season: 'dasara', title: 'Dasara pet pamper', text: 'Full groom + festive bandana at ₹1,199 (usually ₹1,499). Till Dasara.' },
     { season: 'diwali', title: 'Diwali calm pack', text: 'Anxiety wrap + calming treats at ₹799, before the crackers start.' },
     { season: 'summer', title: 'Summer cool-down', text: 'Short summer trim + tick and flea bath at ₹999.' },
   ],

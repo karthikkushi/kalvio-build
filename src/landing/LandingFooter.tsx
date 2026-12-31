@@ -1,21 +1,13 @@
 import { Mail, MapPin } from 'lucide-react'
 import { WhatsAppIcon } from '../components/Icon'
 import { SITE, waLink } from '../config/site'
+import { SECTORS } from '../data/sectors'
 import { HELLO } from './LandingHeader'
 import { Logo } from './Logo'
 
-export function LandingFooter() {
+export function LandingFooter({ base = '' }: { base?: string }) {
   return (
     <footer className="bg-[#14121f] text-white">
-      <section aria-labelledby="cta-title" className="wrap py-16 text-center lg:py-24">
-        <h2 id="cta-title" className="mx-auto max-w-2xl font-display text-4xl leading-tight text-balance sm:text-5xl">
-          Want to see your shop’s website?
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">Send your shop’s name on WhatsApp. We’ll reply with your free sample.</p>
-        <a href={waLink(SITE.whatsapp, HELLO)} target="_blank" rel="noopener" className="btn btn-wa mt-8 min-h-14 px-8 text-lg">
-          <WhatsAppIcon size={22} /> WhatsApp {SITE.whatsappDisplay}
-        </a>
-      </section>
       <div className="border-t border-white/10">
         <div className="wrap grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           <div>
@@ -39,13 +31,23 @@ export function LandingFooter() {
           </ul>
           <ul className="space-y-1 text-white/85">
             <li>
-              <a href="#samples" className="inline-flex min-h-11 items-center hover:text-white">
+              <a href={`${base}#samples`} className="inline-flex min-h-11 items-center hover:text-white">
                 Samples
               </a>
             </li>
             <li>
-              <a href="#pricing" className="inline-flex min-h-11 items-center hover:text-white">
+              <a href={`${base}#pricing`} className="inline-flex min-h-11 items-center hover:text-white">
                 Pricing
+              </a>
+            </li>
+            <li>
+              <a href="/start" className="inline-flex min-h-11 items-center hover:text-white">
+                Do I need a website?
+              </a>
+            </li>
+            <li>
+              <a href="/check" className="inline-flex min-h-11 items-center hover:text-white">
+                Check your website
               </a>
             </li>
             <li>
@@ -55,7 +57,18 @@ export function LandingFooter() {
             </li>
           </ul>
         </div>
-        <p className="wrap pb-8 text-sm text-white/60">
+        <nav aria-label="Websites by business" className="wrap border-t border-white/10 py-6">
+          <ul className="flex flex-wrap gap-x-5 text-[15px] text-white/70">
+            {SECTORS.map((s) => (
+              <li key={s.key}>
+                <a href={`/websites/${s.slug}`} className="inline-flex min-h-11 items-center hover:text-white">
+                  {s.plural[0].toUpperCase() + s.plural.slice(1)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <p suppressHydrationWarning className="wrap pb-8 text-sm text-white/60">
           © {SITE.year} {SITE.name}, {SITE.city}
         </p>
       </div>

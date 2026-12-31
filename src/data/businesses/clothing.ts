@@ -17,9 +17,9 @@ export const clothing: BusinessPreset = {
   hero: {
     image: 'hero',
     headline: {
-      en: 'Pure silk sarees from Kanchipuram and Mysore, in {area} since 1998.',
-      kn: '{area} ನಲ್ಲಿ 1998ರಿಂದ ಕಾಂಚೀಪುರಂ ಮತ್ತು ಮೈಸೂರು ಶುದ್ಧ ರೇಷ್ಮೆ ಸೀರೆಗಳು.',
-      hi: '{area} में 1998 से कांचीपुरम और मैसूर की शुद्ध सिल्क साड़ियाँ।',
+      en: 'Pure silk sarees from Kanchipuram and Mysore, here in {area}.',
+      kn: '{area} ನಲ್ಲಿ ಕಾಂಚೀಪುರಂ ಮತ್ತು ಮೈಸೂರು ಶುದ್ಧ ರೇಷ್ಮೆ ಸೀರೆಗಳು.',
+      hi: '{area} में कांचीपुरम और मैसूर की शुद्ध सिल्क साड़ियाँ।',
     },
     subline: {
       en: 'Silk-mark certified sarees, festive wear and blouse stitching in 5 days. See new arrivals on WhatsApp before you visit.',
@@ -69,7 +69,7 @@ export const clothing: BusinessPreset = {
     { q: 'Do you have menswear?', a: 'Yes: silk kurtas, dhotis and veshti-shirt sets for weddings and festivals.' },
   ],
   offers: [
-    { season: 'dasara', title: 'Dasara collection', text: 'New Mysore silk arrivals, with free blouse stitching on sarees above ₹8,000. Till 21 October.' },
+    { season: 'dasara', title: 'Dasara collection', text: 'New Mysore silk arrivals, with free blouse stitching on sarees above ₹8,000. Till Dasara.' },
     { season: 'diwali', title: 'Diwali offer', text: 'Flat 15% off festive wear, plus free fall and pico on every saree.' },
     { season: 'wedding', title: 'Wedding season', text: 'Bridal saree appointments with a private trial room. 10% off family orders above ₹50,000.' },
     { season: 'ugadi', title: 'Ugadi collection', text: 'Fresh cotton and soft silk sarees for summer festivals.' },
@@ -142,7 +142,7 @@ export const clothing: BusinessPreset = {
       nav: 'Our story',
       title: 'Bought directly from the weavers',
       body: [
-        'For over 25 years we have travelled to Kanchipuram, Arani and Mysore to buy from weaving families, so you pay for the silk and not for middlemen.',
+        'We travel to Kanchipuram, Arani and Mysore ourselves and buy from weaving families, so you pay for the silk and not for middlemen.',
         'Can’t visit? Book a video call. We’ll show you sarees in daylight, hold them for 2 days and courier anywhere in India.',
       ],
       image: 'stitching',

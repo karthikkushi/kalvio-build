@@ -1,42 +1,118 @@
-import { ArrowDown, Check } from 'lucide-react'
-import { WhatsAppIcon } from '../components/Icon'
-import { FROM_PRICE, inr } from '../config/pricing'
+import { ArrowRight } from 'lucide-react'
+import { useId, useRef, type FormEvent } from 'react'
+import { Link, useNavigate } from 'react-router'
+import { FROM_PRICE, US_MONTHLY, inr } from '../config/pricing'
 import { SITE, waLink } from '../config/site'
+import type { Sector } from '../data/sectors'
+import type { BusinessKey } from '../data/types'
+import { useTypedEarly } from '../lib/typedEarly'
+import { BusinessSelect } from './BusinessSelect'
 import { HELLO } from './LandingHeader'
 import { PhonePreview } from './PhonePreview'
+import { boardFontSize, boardText } from './board'
+import type { Shop } from './useShop'
 
-export function LandingHero() {
+/** The owner types their shop's name and sees it on the signboard, then on a real website in the phone. */
+export function LandingHero({ typed, sector, us }: { typed: Shop; sector?: Sector; us?: boolean }) {
+  const uid = useId()
+  const navigate = useNavigate()
+  const { shop, setShop, area, setArea, biz, setBiz } = typed
+  const form = useRef<HTMLFormElement>(null)
+  useTypedEarly(form, (value) => {
+    setShop((v) => v || value('shop'))
+    setArea((v) => v || value('area'))
+    setBiz((v) => v || (value('biz') as BusinessKey | ''))
+  })
+  const name = shop.trim()
+  const board = boardText(name, sector?.board)
+
+  // The signboard line is the page's headline, except on a page about one kind of business.
+  const Big = sector ? 'p' : 'h1'
+
+  const params = new URLSearchParams()
+  if (name) params.set('name', name)
+  if (area.trim()) params.set('area', area.trim())
+
+  function showSample(e: FormEvent) {
+    e.preventDefault()
+    if (!biz || !name) return
+    navigate(`/demo/${biz}?${params}`)
+    window.scrollTo(0, 0)
+  }
+
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden bg-[#14121f] text-white">
-      <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-[-20%] size-[640px] rounded-full bg-[radial-gradient(closest-side,rgb(91_69_224/0.45),transparent)]" />
-      <div className="wrap relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:py-24">
+    <section id="top" aria-labelledby="hero-title" className="bg-highlight text-ink">
+      <div className="wrap grid items-center gap-10 pt-6 pb-14 sm:pt-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16 lg:py-14">
         <div>
-          <p className="text-sm font-semibold tracking-[0.12em] text-[#c9c3ff] uppercase">Websites for local businesses · {SITE.city}</p>
-          <h1 id="hero-title" className="mt-4 font-display text-[2.6rem] leading-[1.02] text-balance sm:text-6xl lg:text-7xl">
-            See your shop’s website before you pay.
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
-            Free sample in 1 minute, with your shop’s name, area and phone number. Like it? It goes live in {SITE.delivery}, from{' '}
-            {inr(FROM_PRICE)}.
+          {sector && (
+            <h1 id="hero-title" className="mb-3 text-lg font-semibold sm:text-xl">
+              Websites for {sector.plural} {us ? 'in the USA' : `in ${SITE.city}`}
+            </h1>
+          )}
+          <Big {...(sector ? {} : { id: 'hero-title' })} className="font-display text-[2.35rem] leading-[1.05] sm:text-6xl lg:text-[4.25rem]">
+            {/* Fixed height, so the form below never moves while the owner is typing. */}
+            <span className="shopboard" data-empty={!name || undefined}>
+              <span style={{ fontSize: boardFontSize(board) }}>{board}</span>
+            </span>{' '}
+            <span className="mt-3 block sm:mt-4">
+              website, <br />
+              before you pay.
+            </span>
+          </Big>
+          <p className="mt-3 max-w-xl text-[17px] leading-relaxed sm:mt-4 sm:text-xl">
+            Type your {us ? 'company’s' : 'shop’s'} name and see it now, free. Like it? It goes live in {SITE.delivery}, {us ? `${US_MONTHLY} a month, no setup fee` : `from ${inr(FROM_PRICE)}`}.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#make" className="btn min-h-13 flex-auto bg-[#c9c3ff] px-6 text-lg text-[#14121f] hover:bg-white sm:flex-none">
-              Make my free sample <ArrowDown size={20} aria-hidden="true" />
+
+          <form id="make" ref={form} onSubmit={showSample} className="card mt-6 grid max-w-2xl gap-3.5 p-4 sm:grid-cols-2 sm:gap-4 sm:p-6">
+            <div className="sm:col-span-2">
+              <label htmlFor={`${uid}-name`} className="mb-1.5 block text-sm font-semibold">
+                {sector ? `${sector.board} name` : 'Your shop’s name'}
+              </label>
+              <input
+                id={`${uid}-name`}
+                name="shop"
+                className="field text-lg"
+                required
+                maxLength={80}
+                autoComplete="organization"
+                enterKeyHint="next"
+                placeholder={`e.g. ${sector?.example ?? 'Asha Beauty Studio'}`}
+                value={shop}
+                onChange={(e) => setShop(e.target.value)}
+              />
+            </div>
+            {!sector && (
+              <div>
+                <label htmlFor={`${uid}-biz`} className="mb-1.5 block text-sm font-semibold">
+                  What kind of business?
+                </label>
+                <BusinessSelect id={`${uid}-biz`} name="biz" value={biz} onChange={setBiz} required />
+              </div>
+            )}
+            <div className={sector ? 'sm:col-span-2' : ''}>
+              <label htmlFor={`${uid}-area`} className="mb-1.5 block text-sm font-semibold">
+                Area <span className="font-normal text-muted">(optional)</span>
+              </label>
+              <input id={`${uid}-area`} name="area" className="field" maxLength={60} placeholder={us ? 'e.g. Round Rock' : 'e.g. Jayanagar'} value={area} onChange={(e) => setArea(e.target.value)} />
+            </div>
+            <button type="submit" className="btn btn-primary min-h-13 text-lg sm:col-span-2">
+              Show my website <ArrowRight size={20} aria-hidden="true" />
+            </button>
+          </form>
+          <p className="mt-4">
+            Not sure you need one?{' '}
+            <Link to="/start" className="inline-block py-2 font-semibold underline underline-offset-4">
+              See in one minute
+            </Link>
+          </p>
+          <p>
+            Rather talk first?{' '}
+            <a href={waLink(SITE.whatsapp, HELLO)} target="_blank" rel="noopener" className="inline-block py-2 font-semibold underline underline-offset-4">
+              Message us on WhatsApp
             </a>
-            <a href={waLink(SITE.whatsapp, HELLO)} target="_blank" rel="noopener" className="btn btn-wa min-h-13 flex-auto px-6 text-lg sm:flex-none">
-              <WhatsAppIcon size={20} /> WhatsApp us
-            </a>
-          </div>
-          <ul className="mt-8 grid gap-2.5 text-white/85 sm:grid-cols-2">
-            {['The sample is free, no obligation', 'Made for phones first', 'Call, WhatsApp and Maps buttons', 'One-time price, no monthly lock-in'].map((t) => (
-              <li key={t} className="flex items-center gap-2.5">
-                <Check size={18} aria-hidden="true" className="shrink-0 text-[#c9c3ff]" strokeWidth={2.5} />
-                {t}
-              </li>
-            ))}
-          </ul>
+          </p>
         </div>
-        <PhonePreview />
+        <PhonePreview biz={biz} name={name} query={params.toString()} />
       </div>
     </section>
   )

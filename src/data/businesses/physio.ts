@@ -81,8 +81,8 @@ export const physio: BusinessPreset = {
     },
   ],
   offers: [
-    { season: 'dasara', title: 'Dasara offer', text: 'Free posture assessment with any 5-session pack. Till 21 October.' },
-    { season: 'diwali', title: 'Diwali offer', text: '5 sessions for ₹3,500 (usually ₹3,750). Book before 12 November.' },
+    { season: 'dasara', title: 'Dasara offer', text: 'Free posture assessment with any 5-session pack. Till Dasara.' },
+    { season: 'diwali', title: 'Diwali offer', text: '5 sessions for ₹3,500 (usually ₹3,750). Book before Diwali.' },
     { season: 'summer', title: 'Summer sports camp', text: 'Injury screening for young athletes at ₹499.' },
   ],
   sections: [

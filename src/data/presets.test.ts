@@ -63,3 +63,25 @@ describe.each(presets)('preset $key', (p) => {
     if (p.hero.headline.hi) expect(p.hero.headline.hi).toContain('{area}')
   })
 })
+
+/** All words of a sample except its demo shop's own details, which the link replaces. */
+function words(p: BusinessPreset): string {
+  const { demo, key, ...rest } = p
+  void demo
+  void key
+  return JSON.stringify(rest)
+}
+
+describe.each(presets)('an owner reading the $key sample', (p) => {
+  it('never sees the demo shop’s name, place or history as their own', () => {
+    const own = p.demo.name.split(/\s+(?:&\s+)?/).slice(0, 2).join(' ')
+    const text = words(p)
+    expect(text).not.toContain(own)
+    expect(text).not.toMatch(/\b(since|in) (19|20)\d\d\b/i)
+    for (const part of p.demo.street.split(/,\s*/).filter((s) => /[a-z]{4}/.test(s))) expect(text, part).not.toContain(part)
+  })
+
+  it('has no offer that can go out of date', () => {
+    for (const o of p.offers) expect(o.text).not.toMatch(/\d\s?(January|February|March|April|May|June|July|August|September|October|November|December)|(January|February|March|April|May|June|July|August|September|October|November|December) \d/)
+  })
+})
