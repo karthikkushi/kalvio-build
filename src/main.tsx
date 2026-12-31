@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import App from './App'
 import { isBusinessKey, loadPreset } from './data/businesses'
-import { CheckRoute, DemoRoute, HomeRoute } from './routes'
+import { CheckRoute, DemoRoute, HomeRoute, SectorRoute } from './routes'
 import './styles/app.css'
 
 /**
@@ -19,6 +19,8 @@ async function boot() {
     await HomeRoute.load()
   } else if (/^\/check\/?$/.test(location.pathname)) {
     await CheckRoute.load()
+  } else if (location.pathname.startsWith('/websites/')) {
+    await SectorRoute.load()
   }
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

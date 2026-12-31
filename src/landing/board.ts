@@ -1,6 +1,6 @@
 /** Text on the hero signboard: "Asha Dental’s", or "Your shop’s" before anything is typed. */
-export function boardText(name: string): string {
-  if (!name) return 'Your shop’s'
+export function boardText(name: string, empty = 'Your shop’s'): string {
+  if (!name) return empty
   const short = name.length > 32 ? `${name.slice(0, 31).trimEnd()}…` : name
   return /s$/i.test(short) ? `${short}’` : `${short}’s`
 }

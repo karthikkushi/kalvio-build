@@ -121,6 +121,19 @@ const withMeta = (html, title, description) =>
 writeFileSync(join(dist, 'index.html'), brandPage('src/pages/Landing.tsx', '/', ssr.renderLanding()))
 const checkPage = ssr.renderCheck()
 writeFileSync(join(dist, 'check.html'), withMeta(brandPage('src/pages/Check.tsx', '/check', checkPage.html), checkPage.title, checkPage.description))
+mkdirSync(join(dist, 'websites'), { recursive: true })
+const sectors = ssr.renderSectors()
+for (const s of sectors) {
+  const page = withMeta(brandPage('src/pages/Sector.tsx', `/websites/${s.slug}`, s.html), s.title, s.description)
+  writeFileSync(join(dist, 'websites', `${s.slug}.html`), page.replaceAll(`${ORIGIN}/og/home.jpg`, `${ORIGIN}/og/${s.key}.jpg`))
+}
+// Our own pages only: samples are made-up shops and stay out of search (functions/demo/[key].ts).
+const urls = ['/', '/check', ...sectors.map((s) => `/websites/${s.slug}`)]
+writeFileSync(
+  join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}\n</urlset>\n`,
+)
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`)
 rmSync(join(dist, '.vite'), { recursive: true, force: true })
 // Only cleanup: macOS Finder can drop a .DS_Store into the folder while it is being removed, so never fail on it.
 try {
@@ -128,4 +141,4 @@ try {
 } catch (e) {
   console.warn(`postbuild: could not remove dist-ssr (${e.code}); it is ignored by git and safe to delete`)
 }
-console.log(`postbuild: prerendered the landing page and ${count} sample pages for ${ssr.presets.length} businesses`)
+console.log(`postbuild: prerendered the landing page, ${sectors.length} business pages and ${count} sample pages for ${ssr.presets.length} businesses`)

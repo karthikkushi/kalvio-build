@@ -39,8 +39,6 @@ interface Env {
 export const onRequestGet: PagesFunction<Env> = async ({ request, env, params }) => {
   const url = new URL(request.url)
   const key = String(params.key)
-  // Branch and per-commit previews (<branch>.<project>.pages.dev) must never be indexed.
-  const isPreview = url.hostname.endsWith('.pages.dev') && url.hostname.split('.').length > 3
   const asset = (path: string) => env.ASSETS.fetch(new URL(path, url))
   const sp = url.searchParams
 
@@ -60,7 +58,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
     const headers = new Headers(page.headers)
     headers.delete('x-robots-tag')
     headers.set('content-type', 'text/html; charset=utf-8')
-    if (sp.get('name') || isPreview) headers.set('x-robots-tag', 'noindex, nofollow')
+    headers.set('x-robots-tag', 'noindex, nofollow')
     return new Response(page.body, { status: 200, headers })
   }
 
@@ -103,12 +101,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
   }
 
   const headers = new Headers(page.headers)
-  // /_demo/* files are noindex on their own (public/_headers); the /demo page itself is indexable.
-  headers.delete('x-robots-tag')
   headers.set('content-type', 'text/html; charset=utf-8')
   headers.set('cache-control', 'public, max-age=300')
-  // Samples for real shops carry demo prices and reviews: keep them out of search results.
-  if (personalised || isPreview) headers.set('x-robots-tag', 'noindex, nofollow')
+  // Samples carry made-up shops, prices and reviews: keep them out of search results. /websites/* is there for search.
+  headers.set('x-robots-tag', 'noindex, nofollow')
 
   return new HTMLRewriter()
     .on('html', { element: (e) => void e.setAttribute('data-edge', '') })
@@ -122,7 +118,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
     .on('link[rel="canonical"]', { element: (e) => void e.setAttribute('href', `${url.origin}/demo/${key}`) })
     .on('head', {
       element: (e) => {
-        if (personalised) e.append('<meta name="robots" content="noindex, nofollow">', { html: true })
+        e.append('<meta name="robots" content="noindex, nofollow">', { html: true })
       },
     })
     .on('[data-p]', {

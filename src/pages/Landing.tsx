@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useSearchParams } from 'react-router'
 import { SITE } from '../config/site'
 import { HowItWorks } from '../landing/HowItWorks'
 import { Included } from '../landing/Included'
@@ -37,6 +38,7 @@ const JSON_LD = JSON.stringify({
 /** Kalvio Build's own page: one message, "See your shop's website before you pay." */
 export default function Landing() {
   const ref = useRef<HTMLDivElement>(null)
+  const us = useSearchParams()[0].get('region') === 'us'
   useReveal(ref, kalvio.motion)
   useEffect(() => {
     document.title = 'Kalvio Build: see your shop’s website before you pay'
@@ -51,14 +53,14 @@ export default function Landing() {
       </a>
       <LandingHeader />
       <main id="main">
-        <LandingHero />
+        <LandingHero us={us} />
         <SampleGallery />
         <Included />
         <HowItWorks />
         <Pricing />
         <Testimonials />
         <LandingFaq />
-        <LetUsMake />
+        <LetUsMake us={us} />
       </main>
       <LandingFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />

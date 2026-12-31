@@ -1,6 +1,7 @@
 import { Mail, MapPin } from 'lucide-react'
 import { WhatsAppIcon } from '../components/Icon'
 import { SITE, waLink } from '../config/site'
+import { SECTORS } from '../data/sectors'
 import { HELLO } from './LandingHeader'
 import { Logo } from './Logo'
 
@@ -51,6 +52,17 @@ export function LandingFooter({ base = '' }: { base?: string }) {
             </li>
           </ul>
         </div>
+        <nav aria-label="Websites by business" className="wrap border-t border-white/10 py-6">
+          <ul className="flex flex-wrap gap-x-5 text-[15px] text-white/70">
+            {SECTORS.map((s) => (
+              <li key={s.key}>
+                <a href={`/websites/${s.slug}`} className="inline-flex min-h-11 items-center hover:text-white">
+                  {s.plural[0].toUpperCase() + s.plural.slice(1)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <p className="wrap pb-8 text-sm text-white/60">
           © {SITE.year} {SITE.name}, {SITE.city}
         </p>

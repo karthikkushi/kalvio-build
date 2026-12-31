@@ -96,7 +96,7 @@ export function PhonePreview({ biz, name, query }: { biz: BusinessKey | ''; name
         </IPhone>
       </div>
       <Link to={showLive ? live : `/demo/${current.key}`} className="inline-flex min-h-11 items-center gap-1 font-semibold underline underline-offset-4">
-        {showLive ? 'Open your website full size' : `Open this ${current.chip.toLowerCase()} sample`} <ArrowUpRight size={18} aria-hidden="true" />
+        {showLive ? 'Open your website full size' : `Open this ${current.chip.replace(' (US)', '').toLowerCase()} sample`} <ArrowUpRight size={18} aria-hidden="true" />
       </Link>
       {/* Warm the cache for the next image so the switch is instant. */}
       {!biz && <link rel="prefetch" as="image" href={`/previews/${FEATURED[(i + 1) % FEATURED.length]}.webp`} />}

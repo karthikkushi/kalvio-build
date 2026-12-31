@@ -3,13 +3,15 @@
  * Renders every business in every theme to static HTML, so the first screen paints before JavaScript.
  */
 import { renderToString } from 'react-dom/server'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
+import { SECTORS, sectorMeta } from './data/sectors'
 import type { BusinessPreset } from './data/types'
 import { buildDemo } from './lib/demo'
 import { stockImage } from './lib/stock'
 import Check, { CHECK_DESCRIPTION, CHECK_TITLE } from './pages/Check'
 import { DemoView } from './pages/DemoView'
 import Landing from './pages/Landing'
+import SectorPage from './pages/Sector'
 import { THEME_KEYS, THEMES } from './themes'
 
 const modules = import.meta.glob<Record<string, BusinessPreset>>('./data/businesses/*.ts', { eager: true })
@@ -55,6 +57,22 @@ export function renderCheck() {
     </MemoryRouter>,
   )
   return { html, title: CHECK_TITLE, description: CHECK_DESCRIPTION }
+}
+
+/** One page per kind of business, prerendered into dist/websites/<slug>.html. */
+export function renderSectors() {
+  return SECTORS.map((s) => ({
+    ...sectorMeta(s),
+    key: s.key,
+    slug: s.slug,
+    html: renderToString(
+      <MemoryRouter initialEntries={[`/websites/${s.slug}`]}>
+        <Routes>
+          <Route path="/websites/:slug" element={<SectorPage />} />
+        </Routes>
+      </MemoryRouter>,
+    ),
+  }))
 }
 
 /** What the edge function needs to personalise a page, keyed by business. */
